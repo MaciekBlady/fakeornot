@@ -46,6 +46,8 @@ public class GameManager : ASingleton<GameManager>
 
         }
 
+
+
     }
 
     public void Update()
@@ -73,8 +75,10 @@ public class GameManager : ASingleton<GameManager>
         }
     }
 
-    void RandomizeNewPost(Transform NewsFeedParent)
-    {
+    
+
+    public PostInfo GetNextPostInfo()
+    {        
         List<PostInfo> ValidPosts = new List<PostInfo>();
         foreach(PostInfo Info in PostData.Data)
         {
@@ -92,21 +96,8 @@ public class GameManager : ASingleton<GameManager>
             }
         }
         int PostIndex = UnityEngine.Random.Range(0, ValidPosts.Count);
-        CreateNewPost(ValidPosts[PostIndex], NewsFeedParent);
-    }
+        return ValidPosts[PostIndex];
 
-    void CreateNewPost(PostInfo Post, Transform NewsFeedParent)
-    {
-        CurrentPost = Post;
-        GameObject News = Instantiate(NewsFeed, new Vector3(0, 0, 0), Quaternion.identity, NewsFeedParent);
-        NewsFeed NewsFeedComp = News.GetComponent<NewsFeed>();
-        NewsFeedComp.LikesPerSecond = Post.LikesPerSecond;
-        NewsFeedComp.CommentsPerSecond = Post.CommentsPerSecond;
-        NewsFeedComp.SharesPerSecond = Post.SharesPerSecond;
-        NewsFeedComp.PostTitle = Post.PostTitle;
-        NewsFeedComp.PostContent = Post.PostText;
-        NewsFeedComp.PostSprite = Post.PostPhoto;
-        NewsFeedComp.SetParameters();
     }
 
     public void OnPostJudged(TrueOrFalseValue TrueOrFalse, Transform NewsFeedParent)
@@ -124,8 +115,7 @@ public class GameManager : ASingleton<GameManager>
             break;
         }
 
-
-        RandomizeNewPost(NewsFeedParent);
+        Instantiate(NewsFeed, new Vector3(0, 0, 0), Quaternion.identity, NewsFeedParent);
     }
 
     void AddEvent(string Event)

@@ -45,6 +45,19 @@ public class NewsFeed : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        PostInfo Post = GameManager.Instance.GetNextPostInfo();
+
+        LikesPerSecond = Post.LikesPerSecond;
+        CommentsPerSecond = Post.CommentsPerSecond;
+        SharesPerSecond = Post.SharesPerSecond;
+        PostTitle = Post.PostTitle;
+        PostContent = Post.PostText;
+        PostSprite = Post.PostPhoto;
+
+        TextHeader.text = PostTitle;
+        PostText.text = PostContent;
+        PostImage.sprite = PostSprite;
+
         EntryTimer = EntryAnimationTime;
         ExitTimer = 0.0f;
 
@@ -52,12 +65,6 @@ public class NewsFeed : MonoBehaviour
         ButtonReal.onClick.AddListener(OnReal);
     }
 
-    public void SetParameters()
-    {
-        TextHeader.text = PostTitle;
-        PostText.text = PostContent;
-        PostImage.sprite = PostSprite;
-    }
 
     // tween function (input 0..1) that bounces a bit and settles at 1
     float EaseOutBounce(float x)
