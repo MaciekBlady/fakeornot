@@ -1200,6 +1200,12 @@ MonoBehaviour:
   StartingOffset: 500
   ButtonFake: {fileID: 3161496381243589609}
   ButtonReal: {fileID: 6906203317588337373}
+  TextLikes: {fileID: 3933141859976652795}
+  TextComments: {fileID: 4981009569839936625}
+  TextShares: {fileID: 0}
+  LikesPerSecond: 15
+  CommentsPerSecond: 5
+  SharesPerSecond: 2
 --- !u!1 &7556455590976135824
 GameObject:
   m_ObjectHideFlags: 0
@@ -1349,7 +1355,7 @@ GameObject:
   - component: {fileID: 4224644023582324749}
   - component: {fileID: 5781044665491987624}
   m_Layer: 5
-  m_Name: UI_ForwardsImage
+  m_Name: UI_SharesImage
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1499,7 +1505,7 @@ GameObject:
   - component: {fileID: 1841553457965282862}
   - component: {fileID: 8807237409913629780}
   m_Layer: 5
-  m_Name: UI_ForwardsText
+  m_Name: UI_SharesText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

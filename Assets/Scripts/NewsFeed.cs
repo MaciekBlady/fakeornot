@@ -1,5 +1,7 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.VFX;
 
 public class NewsFeed : MonoBehaviour
 {
@@ -10,9 +12,27 @@ public class NewsFeed : MonoBehaviour
     [SerializeField] Button ButtonFake;
     [SerializeField] Button ButtonReal;
 
+    [SerializeField] TextMeshProUGUI TextLikes;
+    [SerializeField] TextMeshProUGUI TextComments;
+    [SerializeField] TextMeshProUGUI TextShares;
+
+    public int LikesPerSecond = 15;
+    public int CommentsPerSecond = 5;
+    public int SharesPerSecond = 2;
+
     float EntryTimer = 0.0f;
     float ExitTimer = 0.0f;
     float ExitDirection = 1.0f;
+    bool DestinedForFake = false;
+    bool DestinedForReal = false;
+
+    int NumLikes = 0;
+    int NumComments = 0;
+    int NumShares = 0;
+
+    float CooldownTimerLikes = 0.0f;
+    float CooldownTimerComments = 0.0f;
+    float CooldownTimerShares = 0.0f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -50,6 +70,43 @@ public class NewsFeed : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // randomly grow the number of likes, comments, and shares
+        if (CooldownTimerLikes > 0.0f)
+        {
+            CooldownTimerLikes -= Time.deltaTime;
+        }
+        else
+        {
+            float LikesFrequency = 1.0f / Mathf.Max(LikesPerSecond, 1);
+            CooldownTimerLikes = Random.Range(LikesFrequency * 0.5f, LikesFrequency * 1.5f);
+            NumLikes++;
+            TextLikes.text = NumLikes.ToString();
+        }
+
+        if (CooldownTimerComments > 0.0f)
+        {
+            CooldownTimerComments -= Time.deltaTime;
+        }
+        else
+        {
+            float CommentsFrequency = 1.0f / Mathf.Max(CommentsPerSecond, 1);
+            CooldownTimerComments = Random.Range(CommentsFrequency * 0.5f, CommentsFrequency * 1.5f);
+            NumComments++;
+            TextComments.text = NumComments.ToString();
+        }
+
+        if (CooldownTimerShares > 0.0f)
+        {
+            CooldownTimerShares -= Time.deltaTime;
+        }
+        else
+        {
+            float SharesFrequency = 1.0f / Mathf.Max(SharesPerSecond, 1);
+            CooldownTimerShares = Random.Range(SharesFrequency * 0.5f, SharesFrequency * 1.5f);
+            NumShares++;
+            TextShares.text = NumShares.ToString();
+        }
+
         if (EntryTimer > 0.0f)
         {
             EntryTimer -= Time.deltaTime;
@@ -66,17 +123,31 @@ public class NewsFeed : MonoBehaviour
             // slide to top
             gameObject.transform.localPosition = new Vector3(Mathf.Lerp(0, StartingOffset * ExitDirection, EaseOutBounce(1.0f - t)), 0, 0);
         }
+        else
+        {
+            // send message depending on which button was clicked and destroy
+            if (DestinedForFake)
+            {
+                Destroy(gameObject);
+            }
+            else if (DestinedForReal)
+            {
+                Destroy(gameObject);
+            }
+        }
     }
 
     void OnFake()
     {
         ExitTimer = ExitAnimationTime;
         ExitDirection = -1.0f;
+        DestinedForFake = true;
     }
 
     void OnReal()
     {
         ExitTimer = ExitAnimationTime;
         ExitDirection = 1.0f;
+        DestinedForReal = true;
     }
 }
