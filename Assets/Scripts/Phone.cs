@@ -67,7 +67,10 @@ public class Phone : MonoBehaviour
 
     private void OnDestroy()
     {
-        GameManager.Instance.OnTogglePhoneRequested -= ToggleShown;
+        if(GameManager.Instance != null)
+        {
+            GameManager.Instance.OnTogglePhoneRequested -= ToggleShown;
+        }
     }
 }
 

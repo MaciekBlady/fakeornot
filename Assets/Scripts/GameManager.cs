@@ -77,7 +77,11 @@ public class GameManager : ASingleton<GameManager>
 
         float OldValue = EvaluationMeter;
         EvaluationMeter += 0.01f;
-        OnMeterUpdated.Invoke(OldValue, EvaluationMeter);
+
+        if(OnMeterUpdated != null)
+        {
+            OnMeterUpdated.Invoke(OldValue, EvaluationMeter);
+        }
     }
 
     void OnDisable()
@@ -138,7 +142,10 @@ public class GameManager : ASingleton<GameManager>
             EvaluationMeter -= 10.0f;
         }
 
-        OnMeterUpdated.Invoke(OldValue, EvaluationMeter);
+        if(OnMeterUpdated != null)
+        {
+            OnMeterUpdated.Invoke(OldValue, EvaluationMeter);
+        }
 
         Instantiate(NewsFeed, new Vector3(0, 0, 0), NewsFeedParent.rotation, NewsFeedParent);
     }
@@ -197,11 +204,20 @@ public class GameManager : ASingleton<GameManager>
         m_PhoneShown = !m_PhoneShown;
 
         Debug.LogFormat("Toggle phone requested {0}", m_PhoneShown);
-        OnTogglePhoneRequested.Invoke(m_PhoneShown);
+
+        if(OnTogglePhoneRequested != null)
+        {
+            OnTogglePhoneRequested.Invoke(m_PhoneShown);
+        }
     }
 
     public Sprite GetSpriteOfMap()
     {
+        if (MapData.Data.Length == 0)
+        {
+            return null;
+        }
+
         MapData Info = MapData.Data[CurrentMap];
 
         foreach (ConditionalImages Condition in Info.ConditionalData)
