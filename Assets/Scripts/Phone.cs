@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.UIElements.Experimental;
 
 public class Phone : MonoBehaviour
 {
@@ -13,6 +12,12 @@ public class Phone : MonoBehaviour
 
     [SerializeField]
     private float m_AnimateDuration = 1.0f;
+
+    [SerializeField]
+    private float m_HiddenUniformScale = 0.8f;
+
+    [SerializeField]
+    private float m_ShownUniformScale = 1.2f;
 
     bool m_Shown = false;
 
@@ -31,25 +36,30 @@ public class Phone : MonoBehaviour
         if(show)
         {
             StartCoroutine(AnimatePosition(
-                transform.position, 
-                m_ShownPositionAnchor.transform.position, 
+                m_ShownPositionAnchor, 
+                m_ShownUniformScale,
                 m_AnimateDuration));
         }
         else
         {
             StartCoroutine(AnimatePosition(
-               transform.position,
-                m_HiddenPositionAnchor.transform.position,
+                m_HiddenPositionAnchor,
+                m_HiddenUniformScale,
                 m_AnimateDuration));
         }
     }
 
-    IEnumerator AnimatePosition(Vector3 from, Vector3 to, float duration)
+    IEnumerator AnimatePosition(Transform targetTransfrorm, float targetScale, float duration)
     {
+        Vector3 currentScale = transform.localScale;
+        Vector3 currentPosition = transform.position;
+        Quaternion currentRotation = transform.rotation;
+
         for (float t = 0; t < duration; t += Time.fixedDeltaTime)
         {
-            Vector3 interpolatedPosition = Vector3.Lerp(from, to, (t / duration));
-            transform.position = interpolatedPosition;
+            transform.position = Vector3.Lerp(currentPosition, targetTransfrorm.position, (t / duration)); 
+            transform.localScale = Vector3.Lerp(currentScale, Vector3.one * targetScale, (t / duration));
+            transform.rotation = Quaternion.Slerp(currentRotation, targetTransfrorm.rotation, (t / duration));
 
             yield return new WaitForFixedUpdate();
         }

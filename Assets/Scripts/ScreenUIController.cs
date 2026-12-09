@@ -37,4 +37,9 @@ public class ScreenUIController : MonoBehaviour
         m_ImageIndex = index % m_ScreenSprites.Count;
         m_Image.sprite = m_ScreenSprites[m_ImageIndex];
     }
+
+    public void SetImage(Sprite spriteImage)
+    {
+        m_Image.sprite = spriteImage;
+    }
 }
