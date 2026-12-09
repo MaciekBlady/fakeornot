@@ -44,6 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b19d10907825ec49a46007db6b6f2d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  PostDataAsset: {fileID: 11400000, guid: 247870caf812d214b93412b0e574a7aa, type: 2}
-  CharacterDataAsset: {fileID: 11400000, guid: 38bf1004c8ad34a44b0441b27ea7532c, type: 2}
+  PostData: {fileID: 11400000, guid: 247870caf812d214b93412b0e574a7aa, type: 2}
+  CharacterData: {fileID: 11400000, guid: 38bf1004c8ad34a44b0441b27ea7532c, type: 2}
   Events: []
+  NewsFeed: {fileID: 6742115157747069103, guid: 670cc1cecdef0f74f8f557f323b4a5e1, type: 3}
