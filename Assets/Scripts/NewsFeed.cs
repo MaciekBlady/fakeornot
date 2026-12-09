@@ -139,6 +139,7 @@ public class NewsFeed : MonoBehaviour
 
     void OnFake()
     {
+        GameManager.Instance.OnPostJudged(TrueOrFalseValue.False, transform.parent);
         ExitTimer = ExitAnimationTime;
         ExitDirection = -1.0f;
         DestinedForFake = true;
@@ -146,6 +147,7 @@ public class NewsFeed : MonoBehaviour
 
     void OnReal()
     {
+        GameManager.Instance.OnPostJudged(TrueOrFalseValue.True, transform.parent);
         ExitTimer = ExitAnimationTime;
         ExitDirection = 1.0f;
         DestinedForReal = true;

@@ -20,6 +20,8 @@ public class Phone : MonoBehaviour
     void Start()
     {
         GameManager.Instance.OnTogglePhoneRequested += ToggleShown;
+        transform.position = m_ShownPositionAnchor.position;
+        ToggleShown(true);
     }
 
     void ToggleShown(bool show)

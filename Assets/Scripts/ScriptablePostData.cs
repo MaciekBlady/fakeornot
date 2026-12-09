@@ -17,7 +17,9 @@ public struct PostInfo
     public string PostTitle;
     public Texture2D PostPhoto;
     public string PostText;
-    public float EngagementMultiplier;
+    public int LikesPerSecond;
+    public int CommentsPerSecond;
+    public int SharesPerSecond;
     public TrueOrFalseValue CorrectTrueOrFalse;
     public string OnTrueSelectedEvent;
     public string OnFalseSelectedEvent;
