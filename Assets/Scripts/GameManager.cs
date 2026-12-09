@@ -13,4 +13,9 @@ public class GameManager : ASingleton<GameManager>
     {
         
     }
+
+    public void DoStuff()
+    {
+
+    }
 }

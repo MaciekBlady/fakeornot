@@ -11,7 +11,6 @@ public abstract class ASingleton<T> : MonoBehaviour where T : MonoBehaviour
         {
             if (_instance == null && !_quitting)
             {
-
                 _instance = Object.FindFirstObjectByType<T>();
                 if (_instance == null)
                 {
@@ -33,7 +32,6 @@ public abstract class ASingleton<T> : MonoBehaviour where T : MonoBehaviour
             _instance = gameObject.GetComponent<T>();
             DontDestroyOnLoad(gameObject);
         }
-
         else if (_instance.GetInstanceID() != GetInstanceID())
         {
             Destroy(gameObject);
