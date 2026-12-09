@@ -1,4 +1,6 @@
+using NUnit.Framework;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,13 +10,14 @@ public class GameManager : ASingleton<GameManager>
     private ScriptablePostData PostDataAsset;
 
     [SerializeField]
-    public string[] Events;
+    public List<string> Events;
 
     private ScriptablePostData PostData;
 
     InputSystem_Actions m_InputActions = null;
 
     private bool m_PhoneShown = false;
+
     public Action<bool> OnTogglePhoneRequested;
 
     private PostInfo CurrentPost;
@@ -45,11 +48,6 @@ public class GameManager : ASingleton<GameManager>
     void RandomizeNewPost()
     {
         int PostIndex = UnityEngine.Random.Range(0, PostData.Data.Length);
-    }
-
-    void RandomizeNewPost()
-    {
-        int PostIndex = Random.Range(0, PostData.Data.Length);
         PostInfo PostDataInstance = PostData.Data[PostIndex];
         CreateNewPost(PostDataInstance);
     }
