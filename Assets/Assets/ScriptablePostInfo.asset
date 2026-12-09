@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ScriptablePostData
   Data:
   - IsRetriggerable: 1
-    Conditions: []
+    Conditions:
+    - pani jadzia sie wywalila
     PostTitle: School is on fire<11!!!
     PostPhoto: {fileID: -9120354626654735194, guid: 9f2705b4b247aa743bcd620a7890bf20, type: 3}
     PostText: Look!!! Our school is on fire! its legit
@@ -33,5 +34,5 @@ MonoBehaviour:
     CommentsPerSecond: 0
     SharesPerSecond: 0
     CorrectTrueOrFalse: 0
-    OnTrueSelectedEvent: 
+    OnTrueSelectedEvent: pani jadzia sie wywalila
     OnFalseSelectedEvent: 

@@ -100,19 +100,19 @@ public class GameManager : ASingleton<GameManager>
 
     }
 
-    public void OnPostJudged(TrueOrFalseValue TrueOrFalse, Transform NewsFeedParent)
+    public void OnPostJudged(TrueOrFalseValue TrueOrFalse, Transform NewsFeedParent, PostInfo CurrentPost)
     {
         switch (TrueOrFalse)
         {
             case TrueOrFalseValue.True:
-            AddEvent(CurrentPost.OnTrueSelectedEvent);
+                AddEvent(CurrentPost.OnTrueSelectedEvent);
 
-            break;
+                break;
 
             case TrueOrFalseValue.False:
-            AddEvent(CurrentPost.OnFalseSelectedEvent);
+                AddEvent(CurrentPost.OnFalseSelectedEvent);
 
-            break;
+                break;
         }
 
         Instantiate(NewsFeed, new Vector3(0, 0, 0), NewsFeedParent.rotation, NewsFeedParent);
