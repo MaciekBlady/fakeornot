@@ -25,6 +25,17 @@ public class GameManager : ASingleton<GameManager>
     [SerializeField]
     private GameObject NewsFeed;
 
+    [SerializeField]
+    private float m_EvaluationMeterTickValue = 0.04f;
+
+    [SerializeField]
+    private float m_EvaluationMeterFailurePenalty = 20.0f;
+
+    [SerializeField]
+    private float m_EvaluationMeterSuccessBonus = -5.0f;
+
+    [SerializeField]
+    private float m_EvaluationMeterLimit = 100.0f;
 
     private float EvaluationMeter = 0.0f;
 
@@ -75,13 +86,7 @@ public class GameManager : ASingleton<GameManager>
             }
         }
 
-        float OldValue = EvaluationMeter;
-        EvaluationMeter += 0.01f;
-
-        if(OnMeterUpdated != null)
-        {
-            OnMeterUpdated.Invoke(OldValue, EvaluationMeter);
-        }
+        UpdateMeter(m_EvaluationMeterTickValue);
     }
 
     void OnDisable()
@@ -132,22 +137,34 @@ public class GameManager : ASingleton<GameManager>
                 break;
         }
 
-        float OldValue = EvaluationMeter;
+        
         if (TrueOrFalse == CurrentPost.CorrectTrueOrFalse)
         {
-            EvaluationMeter += 10.0f;
+            UpdateMeter(m_EvaluationMeterFailurePenalty);
         }
         else
         {
-            EvaluationMeter -= 10.0f;
+            UpdateMeter(m_EvaluationMeterSuccessBonus);
         }
 
-        if(OnMeterUpdated != null)
-        {
-            OnMeterUpdated.Invoke(OldValue, EvaluationMeter);
-        }
 
         Instantiate(NewsFeed, new Vector3(0, 0, 0), NewsFeedParent.rotation, NewsFeedParent);
+    }
+
+    private void UpdateMeter(float delta)
+    {
+        float OldValue = EvaluationMeter / m_EvaluationMeterLimit;
+        EvaluationMeter += delta;
+
+        if (OnMeterUpdated != null)
+        {
+            OnMeterUpdated.Invoke(OldValue, EvaluationMeter / m_EvaluationMeterLimit);
+        }
+
+        if (EvaluationMeter >= m_EvaluationMeterLimit)
+        {
+            Debug.LogError("GAME OVER!!!!!");
+        }
     }
 
     void AddEvent(string Event)
