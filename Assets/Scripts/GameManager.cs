@@ -4,18 +4,16 @@ using UnityEngine.InputSystem;
 
 public class GameManager : ASingleton<GameManager>
 {
-    / //[SerializeField]
-    InputSystem_Actions m_InputActions = null;
-
-    private bool m_PhoneShown = false;
-
-    public Action<bool> OnTogglePhoneRequested;
-
     [SerializeField]
     private ScriptablePostData PostDataAsset;
 
     private ScriptablePostData PostData;
-    / Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    InputSystem_Actions m_InputActions = null;
+
+    private bool m_PhoneShown = false;
+    public Action<bool> OnTogglePhoneRequested;
+
     void Start()
     {
         if (m_InputActions == null)
@@ -38,11 +36,11 @@ public class GameManager : ASingleton<GameManager>
         }
     }
 
-
     void RandomizeNewPost()
     {
-        int PostIndex = Random.Range(0, PostData.Data.Length);
+        int PostIndex = UnityEngine.Random.Range(0, PostData.Data.Length);
     }
+
     void TogglePhoneShown(InputAction.CallbackContext context)
     {
         m_PhoneShown = !m_PhoneShown;
