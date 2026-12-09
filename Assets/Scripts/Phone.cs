@@ -46,7 +46,7 @@ public class Phone : MonoBehaviour
     {
         for (float t = 0; t < duration; t += Time.fixedDeltaTime)
         {
-            Vector3 interpolatedPosition = Vector3.Lerp(from, to, t);
+            Vector3 interpolatedPosition = Vector3.Lerp(from, to, (t / duration));
             transform.position = interpolatedPosition;
 
             yield return new WaitForFixedUpdate();
