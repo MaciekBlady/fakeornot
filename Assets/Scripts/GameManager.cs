@@ -1,5 +1,9 @@
-using UnityEngine;
+using NUnit.Framework;
+using System;
 using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
 
 public class GameManager : ASingleton<GameManager>
 {
@@ -7,26 +11,46 @@ public class GameManager : ASingleton<GameManager>
     private ScriptablePostData PostDataAsset;
 
     [SerializeField]
+
     private CharacterData CharacterDataAsset;
 
     [SerializeField]
     public List<string> Events = new List<string>();
 
-    private ScriptablePostData PostData;
     private bool IsVisitorTimerActive;
+
+
+
+    private ScriptablePostData PostData;
+
+    InputSystem_Actions m_InputActions = null;
+
+    private bool m_PhoneShown = false;
+
+    public Action<bool> OnTogglePhoneRequested;
+
     private PostInfo CurrentPost;
     private float VisitorTimer = 0;
     private float SecondsToWait;
     private List<int> AlreadyVisitedIDs = new List<int>();
+    private CharacterData CharacterData;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        if (m_InputActions == null)
+        {
+            m_InputActions = new InputSystem_Actions();
+            m_InputActions.Player.Enable();
+
+            m_InputActions.Player.TogglePhone.started += TogglePhoneShown;
+
+        }
         PostData = ScriptableObject.CreateInstance<ScriptablePostData>();
+        CharacterData = ScriptableObject.CreateInstance<CharacterData>();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void Update()
     {
         if (IsVisitorTimerActive)
         {
@@ -40,6 +64,14 @@ public class GameManager : ASingleton<GameManager>
                 VisitorTimer = 0;
                 ChooseNewVisitor();
             }
+        }
+    }
+
+    void OnDisable()
+    {
+        if(m_InputActions != null)
+        {
+            m_InputActions.Player.Disable();
         }
     }
 
@@ -61,7 +93,7 @@ public class GameManager : ASingleton<GameManager>
                 ValidPosts.Add(Info);
             }
         }
-        int PostIndex = Random.Range(0, ValidPosts.Count);
+        int PostIndex = UnityEngine.Random.Range(0, ValidPosts.Count);
         CreateNewPost(ValidPosts[PostIndex]);
     }
 
@@ -110,7 +142,7 @@ public class GameManager : ASingleton<GameManager>
 
     void StartVisitorTimer()
     {
-        SecondsToWait = Random.Range(30, 80);
+        SecondsToWait = UnityEngine.Random.Range(30, 80);
         IsVisitorTimerActive = true;
     }
 
@@ -132,8 +164,15 @@ public class GameManager : ASingleton<GameManager>
                 ValidChars.Add(Visitor);
             }
         }
-        int CharIndex = Random.Range(0, ValidChars.Count);
-        
+        int CharIndex = UnityEngine.Random.Range(0, ValidChars.Count);
+    }
+
+    void TogglePhoneShown(InputAction.CallbackContext context)
+    {
+        m_PhoneShown = !m_PhoneShown;
+
+        Debug.LogFormat("Toggle phone requested {0}", m_PhoneShown);
+        OnTogglePhoneRequested.Invoke(m_PhoneShown);
     }
 }
 
