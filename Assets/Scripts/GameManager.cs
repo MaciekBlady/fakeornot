@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class GameManager : ASingleton<GameManager>
 {
@@ -6,11 +7,17 @@ public class GameManager : ASingleton<GameManager>
     private ScriptablePostData PostDataAsset;
 
     [SerializeField]
-    public string[] Events;
+    private CharacterData CharacterDataAsset;
+
+    [SerializeField]
+    public List<string> Events = new List<string>();
 
     private ScriptablePostData PostData;
-
+    private bool IsVisitorTimerActive;
     private PostInfo CurrentPost;
+    private float VisitorTimer = 0;
+    private float SecondsToWait;
+    private List<int> AlreadyVisitedIDs = new List<int>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -21,14 +28,41 @@ public class GameManager : ASingleton<GameManager>
     // Update is called once per frame
     void Update()
     {
-        
+        if (IsVisitorTimerActive)
+        {
+            if (VisitorTimer < SecondsToWait)
+            {
+                VisitorTimer += Time.deltaTime;
+            }
+            else
+            {
+                IsVisitorTimerActive = false;
+                VisitorTimer = 0;
+                ChooseNewVisitor();
+            }
+        }
     }
 
     void RandomizeNewPost()
     {
-        int PostIndex = Random.Range(0, PostData.Data.Length);
-        PostInfo PostDataInstance = PostData.Data[PostIndex];
-        CreateNewPost(PostDataInstance);
+        List<PostInfo> ValidPosts = new List<PostInfo>();
+        foreach(PostInfo Info in PostData.Data)
+        {
+            if (CheckConditions(Info.Conditions))
+            {
+                if (!Info.IsRetriggerable)
+                {
+                    if (Events.Contains(Info.OnFalseSelectedEvent) || Events.Contains(Info.OnTrueSelectedEvent))
+                    {
+                        continue;
+                    }
+                }
+
+                ValidPosts.Add(Info);
+            }
+        }
+        int PostIndex = Random.Range(0, ValidPosts.Count);
+        CreateNewPost(ValidPosts[PostIndex]);
     }
 
     void CreateNewPost(PostInfo Post)
@@ -60,6 +94,46 @@ public class GameManager : ASingleton<GameManager>
     void RemoveEvent(string Event)
     {
         Events.Remove(Event);
+    }
+
+    bool CheckConditions(string[] Conditions)
+    {
+        foreach (string Condition in Conditions)
+        {
+            if (!Events.Contains(Condition))
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    void StartVisitorTimer()
+    {
+        SecondsToWait = Random.Range(30, 80);
+        IsVisitorTimerActive = true;
+    }
+
+    void ChooseNewVisitor()
+    {
+        List<CharacterInfo> ValidChars = new List<CharacterInfo>();
+        foreach(CharacterInfo Visitor in CharacterDataAsset.Data)
+        {
+            if (CheckConditions(Visitor.Conditions))
+            {
+                if (!Visitor.IsRetriggerable)
+                {
+                    if (AlreadyVisitedIDs.Contains(Visitor.VisitorID))
+                    {
+                        continue;
+                    }
+                }
+
+                ValidChars.Add(Visitor);
+            }
+        }
+        int CharIndex = Random.Range(0, ValidChars.Count);
+        
     }
 }
 
