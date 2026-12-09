@@ -109,6 +109,8 @@ MonoBehaviour:
   m_HiddenPositionAnchor: {fileID: 0}
   m_ShownPositionAnchor: {fileID: 0}
   m_AnimateDuration: 0.4
+  m_HiddenUniformScale: 0.8
+  m_ShownUniformScale: 1.2
 --- !u!1 &3919600090805474739
 GameObject:
   m_ObjectHideFlags: 0
@@ -333,6 +335,14 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3219241921535280872, guid: dbf838f4f94e7e6488d5043a77b16dd1, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3219241921535280872, guid: dbf838f4f94e7e6488d5043a77b16dd1, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3219241921535280872, guid: dbf838f4f94e7e6488d5043a77b16dd1, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -362,6 +372,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4458130200111712538, guid: dbf838f4f94e7e6488d5043a77b16dd1, type: 3}
       propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4458130200111712538, guid: dbf838f4f94e7e6488d5043a77b16dd1, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4458130200111712538, guid: dbf838f4f94e7e6488d5043a77b16dd1, type: 3}
+      propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4458130200111712538, guid: dbf838f4f94e7e6488d5043a77b16dd1, type: 3}
@@ -494,6 +512,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7309007727308875674, guid: dbf838f4f94e7e6488d5043a77b16dd1, type: 3}
       propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7309007727308875674, guid: dbf838f4f94e7e6488d5043a77b16dd1, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7309007727308875674, guid: dbf838f4f94e7e6488d5043a77b16dd1, type: 3}
+      propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7309007727308875674, guid: dbf838f4f94e7e6488d5043a77b16dd1, type: 3}

@@ -121,7 +121,7 @@ public class GameManager : ASingleton<GameManager>
                 break;
         }
 
-        Instantiate(NewsFeed, new Vector3(0, 0, 0), Quaternion.identity, NewsFeedParent);
+        Instantiate(NewsFeed, new Vector3(0, 0, 0), NewsFeedParent.rotation, NewsFeedParent);
     }
 
     void AddEvent(string Event)

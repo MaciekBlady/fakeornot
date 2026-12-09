@@ -29,6 +29,4 @@ public class ScreenUIController : MonoBehaviour
         Sprite MapSprite = GameManager.Instance.GetSpriteOfMap();
         m_Image.sprite = MapSprite;
     }
-
-    
 }
