@@ -7,6 +7,9 @@ public class GameManager : ASingleton<GameManager>
     [SerializeField]
     private ScriptablePostData PostDataAsset;
 
+    [SerializeField]
+    public string[] Events;
+
     private ScriptablePostData PostData;
 
     InputSystem_Actions m_InputActions = null;
@@ -14,6 +17,9 @@ public class GameManager : ASingleton<GameManager>
     private bool m_PhoneShown = false;
     public Action<bool> OnTogglePhoneRequested;
 
+    private PostInfo CurrentPost;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         if (m_InputActions == null)
@@ -39,6 +45,44 @@ public class GameManager : ASingleton<GameManager>
     void RandomizeNewPost()
     {
         int PostIndex = UnityEngine.Random.Range(0, PostData.Data.Length);
+    }
+
+    void RandomizeNewPost()
+    {
+        int PostIndex = Random.Range(0, PostData.Data.Length);
+        PostInfo PostDataInstance = PostData.Data[PostIndex];
+        CreateNewPost(PostDataInstance);
+    }
+
+    void CreateNewPost(PostInfo Post)
+    {
+        CurrentPost = Post;
+    }
+
+    void OnPostJudged(TrueOrFalseValue TrueOrFalse)
+    {
+        switch (TrueOrFalse)
+        {
+            case TrueOrFalseValue.True:
+            AddEvent(CurrentPost.OnTrueSelectedEvent);
+
+            break;
+
+            case TrueOrFalseValue.False:
+            AddEvent(CurrentPost.OnFalseSelectedEvent);
+
+            break;
+        }
+    }
+
+    void AddEvent(string Event)
+    {
+        Events.Add(Event);
+    }
+    
+    void RemoveEvent(string Event)
+    {
+        Events.Remove(Event);
     }
 
     void TogglePhoneShown(InputAction.CallbackContext context)
