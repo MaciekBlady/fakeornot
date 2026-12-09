@@ -8,20 +8,20 @@ using UnityEngine.InputSystem;
 public class GameManager : ASingleton<GameManager>
 {
     [SerializeField]
-    private ScriptablePostData PostDataAsset;
+    private ScriptablePostData PostData;
 
     [SerializeField]
-
-    private CharacterData CharacterDataAsset;
+    private CharacterData CharacterData;
 
     [SerializeField]
     public List<string> Events = new List<string>();
 
+
     private bool IsVisitorTimerActive;
 
+    [SerializeField]
+    private GameObject NewsFeed;
 
-
-    private ScriptablePostData PostData;
 
     InputSystem_Actions m_InputActions = null;
 
@@ -33,7 +33,6 @@ public class GameManager : ASingleton<GameManager>
     private float VisitorTimer = 0;
     private float SecondsToWait;
     private List<int> AlreadyVisitedIDs = new List<int>();
-    private CharacterData CharacterData;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -46,8 +45,7 @@ public class GameManager : ASingleton<GameManager>
             m_InputActions.Player.TogglePhone.started += TogglePhoneShown;
 
         }
-        PostData = ScriptableObject.CreateInstance<ScriptablePostData>();
-        CharacterData = ScriptableObject.CreateInstance<CharacterData>();
+
     }
 
     public void Update()
@@ -75,7 +73,7 @@ public class GameManager : ASingleton<GameManager>
         }
     }
 
-    void RandomizeNewPost()
+    void RandomizeNewPost(Transform NewsFeedParent)
     {
         List<PostInfo> ValidPosts = new List<PostInfo>();
         foreach(PostInfo Info in PostData.Data)
@@ -94,15 +92,16 @@ public class GameManager : ASingleton<GameManager>
             }
         }
         int PostIndex = UnityEngine.Random.Range(0, ValidPosts.Count);
-        CreateNewPost(ValidPosts[PostIndex]);
+        CreateNewPost(ValidPosts[PostIndex], NewsFeedParent);
     }
 
-    void CreateNewPost(PostInfo Post)
+    void CreateNewPost(PostInfo Post, Transform NewsFeedParent)
     {
         CurrentPost = Post;
+        GameObject News = Instantiate(NewsFeed, new Vector3(0, 0, 0), Quaternion.identity, NewsFeedParent); 
     }
 
-    void OnPostJudged(TrueOrFalseValue TrueOrFalse)
+    public void OnPostJudged(TrueOrFalseValue TrueOrFalse, Transform NewsFeedParent)
     {
         switch (TrueOrFalse)
         {
@@ -116,6 +115,9 @@ public class GameManager : ASingleton<GameManager>
 
             break;
         }
+
+
+        RandomizeNewPost(NewsFeedParent);
     }
 
     void AddEvent(string Event)
@@ -149,7 +151,7 @@ public class GameManager : ASingleton<GameManager>
     void ChooseNewVisitor()
     {
         List<CharacterInfo> ValidChars = new List<CharacterInfo>();
-        foreach(CharacterInfo Visitor in CharacterDataAsset.Data)
+        foreach(CharacterInfo Visitor in CharacterData.Data)
         {
             if (CheckConditions(Visitor.Conditions))
             {
