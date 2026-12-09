@@ -511,6 +511,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7485817076029008538, guid: fecc1801806776f4abc44adc6587170f, type: 3}
+      propertyPath: m_AnimateDuration
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7485817076029008538, guid: fecc1801806776f4abc44adc6587170f, type: 3}
+      propertyPath: m_ShownPositionAnchor
+      value: 
+      objectReference: {fileID: 24897117}
+    - target: {fileID: 7485817076029008538, guid: fecc1801806776f4abc44adc6587170f, type: 3}
+      propertyPath: m_HiddenPositionAnchor
+      value: 
+      objectReference: {fileID: 1141285168}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
