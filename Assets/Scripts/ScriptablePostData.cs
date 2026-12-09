@@ -15,7 +15,7 @@ public struct PostInfo
     public bool IsRetriggerable;
     public string[] Conditions;
     public string PostTitle;
-    public Texture2D PostPhoto;
+    public Sprite PostPhoto;
     public string PostText;
     public int LikesPerSecond;
     public int CommentsPerSecond;

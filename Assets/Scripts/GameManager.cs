@@ -98,7 +98,15 @@ public class GameManager : ASingleton<GameManager>
     void CreateNewPost(PostInfo Post, Transform NewsFeedParent)
     {
         CurrentPost = Post;
-        GameObject News = Instantiate(NewsFeed, new Vector3(0, 0, 0), Quaternion.identity, NewsFeedParent); 
+        GameObject News = Instantiate(NewsFeed, new Vector3(0, 0, 0), Quaternion.identity, NewsFeedParent);
+        NewsFeed NewsFeedComp = News.GetComponent<NewsFeed>();
+        NewsFeedComp.LikesPerSecond = Post.LikesPerSecond;
+        NewsFeedComp.CommentsPerSecond = Post.CommentsPerSecond;
+        NewsFeedComp.SharesPerSecond = Post.SharesPerSecond;
+        NewsFeedComp.PostTitle = Post.PostTitle;
+        NewsFeedComp.PostContent = Post.PostText;
+        NewsFeedComp.PostSprite = Post.PostPhoto;
+        NewsFeedComp.SetParameters();
     }
 
     public void OnPostJudged(TrueOrFalseValue TrueOrFalse, Transform NewsFeedParent)

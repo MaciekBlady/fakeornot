@@ -16,9 +16,17 @@ public class NewsFeed : MonoBehaviour
     [SerializeField] TextMeshProUGUI TextComments;
     [SerializeField] TextMeshProUGUI TextShares;
 
+    [SerializeField] TextMeshProUGUI TextHeader;
+    [SerializeField] TextMeshProUGUI PostText;
+
+    [SerializeField] Image PostImage;
+
     public int LikesPerSecond = 15;
     public int CommentsPerSecond = 5;
     public int SharesPerSecond = 2;
+    public string PostTitle;
+    public string PostContent;
+    public Sprite PostSprite;
 
     float EntryTimer = 0.0f;
     float ExitTimer = 0.0f;
@@ -42,6 +50,13 @@ public class NewsFeed : MonoBehaviour
 
         ButtonFake.onClick.AddListener(OnFake);
         ButtonReal.onClick.AddListener(OnReal);
+    }
+
+    public void SetParameters()
+    {
+        TextHeader.text = PostTitle;
+        PostText.text = PostContent;
+        PostImage.sprite = PostSprite;
     }
 
     // tween function (input 0..1) that bounces a bit and settles at 1

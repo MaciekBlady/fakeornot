@@ -14,6 +14,6 @@ public struct CharacterInfo
     public bool IsRetriggerable;
     public string[] Conditions;
     public string CharacterName;
-    public Texture2D Sprite;
+    public Sprite CharacterSprite;
     public string[] Dialogue;
 }

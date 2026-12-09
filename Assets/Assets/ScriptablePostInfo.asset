@@ -12,4 +12,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8c5c1691a9f4fd45adcd11735589a0d, type: 3}
   m_Name: ScriptablePostInfo
   m_EditorClassIdentifier: Assembly-CSharp::ScriptablePostData
-  PostText: 
+  Data:
+  - IsRetriggerable: 1
+    Conditions: []
+    PostTitle: School is on fire<11!!!
+    PostPhoto: {fileID: -9120354626654735194, guid: 9f2705b4b247aa743bcd620a7890bf20, type: 3}
+    PostText: Look!!! Our school is on fire! its legit
+    LikesPerSecond: 0
+    CommentsPerSecond: 0
+    SharesPerSecond: 0
+    CorrectTrueOrFalse: 0
+    OnTrueSelectedEvent: 
+    OnFalseSelectedEvent: 
+  - IsRetriggerable: 1
+    Conditions: []
+    PostTitle: Pani Jadzia sie wywalila przy lazience
+    PostPhoto: {fileID: -531794413326166883, guid: 2577470340c6b324aa4c36ffa5720876, type: 3}
+    PostText: crazy
+    LikesPerSecond: 0
+    CommentsPerSecond: 0
+    SharesPerSecond: 0
+    CorrectTrueOrFalse: 0
+    OnTrueSelectedEvent: 
+    OnFalseSelectedEvent: 
