@@ -4,13 +4,22 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+
 public class GameManager : ASingleton<GameManager>
 {
     [SerializeField]
     private ScriptablePostData PostDataAsset;
 
     [SerializeField]
-    public List<string> Events;
+
+    private CharacterData CharacterDataAsset;
+
+    [SerializeField]
+    public List<string> Events = new List<string>();
+
+    private bool IsVisitorTimerActive;
+
+
 
     private ScriptablePostData PostData;
 
@@ -21,6 +30,10 @@ public class GameManager : ASingleton<GameManager>
     public Action<bool> OnTogglePhoneRequested;
 
     private PostInfo CurrentPost;
+    private float VisitorTimer = 0;
+    private float SecondsToWait;
+    private List<int> AlreadyVisitedIDs = new List<int>();
+    private CharacterData CharacterData;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -34,10 +47,27 @@ public class GameManager : ASingleton<GameManager>
 
         }
         PostData = ScriptableObject.CreateInstance<ScriptablePostData>();
+        CharacterData = ScriptableObject.CreateInstance<CharacterData>();
     }
 
+    public void Update()
+    {
+        if (IsVisitorTimerActive)
+        {
+            if (VisitorTimer < SecondsToWait)
+            {
+                VisitorTimer += Time.deltaTime;
+            }
+            else
+            {
+                IsVisitorTimerActive = false;
+                VisitorTimer = 0;
+                ChooseNewVisitor();
+            }
+        }
+    }
 
-    public void OnDisable()
+    void OnDisable()
     {
         if(m_InputActions != null)
         {
@@ -47,9 +77,24 @@ public class GameManager : ASingleton<GameManager>
 
     void RandomizeNewPost()
     {
-        int PostIndex = UnityEngine.Random.Range(0, PostData.Data.Length);
-        PostInfo PostDataInstance = PostData.Data[PostIndex];
-        CreateNewPost(PostDataInstance);
+        List<PostInfo> ValidPosts = new List<PostInfo>();
+        foreach(PostInfo Info in PostData.Data)
+        {
+            if (CheckConditions(Info.Conditions))
+            {
+                if (!Info.IsRetriggerable)
+                {
+                    if (Events.Contains(Info.OnFalseSelectedEvent) || Events.Contains(Info.OnTrueSelectedEvent))
+                    {
+                        continue;
+                    }
+                }
+
+                ValidPosts.Add(Info);
+            }
+        }
+        int PostIndex = UnityEngine.Random.Range(0, ValidPosts.Count);
+        CreateNewPost(ValidPosts[PostIndex]);
     }
 
     void CreateNewPost(PostInfo Post)
@@ -81,6 +126,45 @@ public class GameManager : ASingleton<GameManager>
     void RemoveEvent(string Event)
     {
         Events.Remove(Event);
+    }
+
+    bool CheckConditions(string[] Conditions)
+    {
+        foreach (string Condition in Conditions)
+        {
+            if (!Events.Contains(Condition))
+            {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    void StartVisitorTimer()
+    {
+        SecondsToWait = UnityEngine.Random.Range(30, 80);
+        IsVisitorTimerActive = true;
+    }
+
+    void ChooseNewVisitor()
+    {
+        List<CharacterInfo> ValidChars = new List<CharacterInfo>();
+        foreach(CharacterInfo Visitor in CharacterDataAsset.Data)
+        {
+            if (CheckConditions(Visitor.Conditions))
+            {
+                if (!Visitor.IsRetriggerable)
+                {
+                    if (AlreadyVisitedIDs.Contains(Visitor.VisitorID))
+                    {
+                        continue;
+                    }
+                }
+
+                ValidChars.Add(Visitor);
+            }
+        }
+        int CharIndex = UnityEngine.Random.Range(0, ValidChars.Count);
     }
 
     void TogglePhoneShown(InputAction.CallbackContext context)
