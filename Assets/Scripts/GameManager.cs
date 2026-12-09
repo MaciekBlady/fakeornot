@@ -11,6 +11,9 @@ public class GameManager : ASingleton<GameManager>
     private ScriptablePostData PostData;
 
     [SerializeField]
+    private MapInfo MapData;
+
+    [SerializeField]
     private CharacterData CharacterData;
 
     [SerializeField]
@@ -23,6 +26,8 @@ public class GameManager : ASingleton<GameManager>
     private GameObject NewsFeed;
 
 
+
+
     InputSystem_Actions m_InputActions = null;
 
     private bool m_PhoneShown = false;
@@ -33,6 +38,7 @@ public class GameManager : ASingleton<GameManager>
     private float VisitorTimer = 0;
     private float SecondsToWait;
     private List<int> AlreadyVisitedIDs = new List<int>();
+    private int CurrentMap = 0;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -174,6 +180,30 @@ public class GameManager : ASingleton<GameManager>
         Debug.LogFormat("Toggle phone requested {0}", m_PhoneShown);
         OnTogglePhoneRequested.Invoke(m_PhoneShown);
     }
+
+    public Sprite GetSpriteOfMap()
+    {
+        MapData Info = MapData.Data[CurrentMap];
+
+        foreach (ConditionalImages Condition in Info.ConditionalData)
+        {
+            if (!CheckConditions(Condition.Conditions))
+            {
+                continue;
+            }
+
+            CurrentMap++;
+            if (CurrentMap >= MapData.Data.Length - 1)
+            {
+                CurrentMap = 0;
+            }
+            return Condition.Image;
+        }
+
+        CurrentMap = 0;
+        return Info.DefaultSprite;
+    }
+
 }
 
 
