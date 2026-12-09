@@ -168,6 +168,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2848973784941725324, guid: dbf838f4f94e7e6488d5043a77b16dd1, type: 3}
+      propertyPath: TextShares
+      value: 
+      objectReference: {fileID: 3103764243948792856}
     - target: {fileID: 2890855874005031275, guid: dbf838f4f94e7e6488d5043a77b16dd1, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -303,6 +307,10 @@ PrefabInstance:
     - target: {fileID: 6290375548859436415, guid: dbf838f4f94e7e6488d5043a77b16dd1, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6439345438836821485, guid: dbf838f4f94e7e6488d5043a77b16dd1, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7905984345355659810, guid: dbf838f4f94e7e6488d5043a77b16dd1, type: 3}
       propertyPath: m_Pivot.x
@@ -389,6 +397,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dbf838f4f94e7e6488d5043a77b16dd1, type: 3}
+--- !u!114 &3103764243948792856 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1600508021166438856, guid: dbf838f4f94e7e6488d5043a77b16dd1, type: 3}
+  m_PrefabInstance: {fileID: 4405906585107928528}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!224 &5806088170316546034 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 7905984345355659810, guid: dbf838f4f94e7e6488d5043a77b16dd1, type: 3}
