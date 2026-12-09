@@ -44,3 +44,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b19d10907825ec49a46007db6b6f2d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  PostDataAsset: {fileID: 11400000, guid: 247870caf812d214b93412b0e574a7aa, type: 2}
