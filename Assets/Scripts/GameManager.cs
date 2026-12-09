@@ -26,6 +26,7 @@ public class GameManager : ASingleton<GameManager>
     private GameObject NewsFeed;
 
 
+    private float EvaluationMeter = 0.0f;
 
 
     InputSystem_Actions m_InputActions = null;
@@ -33,6 +34,8 @@ public class GameManager : ASingleton<GameManager>
     private bool m_PhoneShown = false;
 
     public Action<bool> OnTogglePhoneRequested;
+
+    public Action<float, float> OnMeterUpdated;
 
     private PostInfo CurrentPost;
     private float VisitorTimer = 0;
@@ -71,6 +74,10 @@ public class GameManager : ASingleton<GameManager>
                 ChooseNewVisitor();
             }
         }
+
+        float OldValue = EvaluationMeter;
+        EvaluationMeter += 0.01f;
+        OnMeterUpdated.Invoke(OldValue, EvaluationMeter);
     }
 
     void OnDisable()
@@ -120,6 +127,18 @@ public class GameManager : ASingleton<GameManager>
 
                 break;
         }
+
+        float OldValue = EvaluationMeter;
+        if (TrueOrFalse == CurrentPost.CorrectTrueOrFalse)
+        {
+            EvaluationMeter += 10.0f;
+        }
+        else
+        {
+            EvaluationMeter -= 10.0f;
+        }
+
+        OnMeterUpdated.Invoke(OldValue, EvaluationMeter);
 
         Instantiate(NewsFeed, new Vector3(0, 0, 0), NewsFeedParent.rotation, NewsFeedParent);
     }
