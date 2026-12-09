@@ -38,6 +38,8 @@ public class NewsFeed : MonoBehaviour
     int NumComments = 0;
     int NumShares = 0;
 
+    PostInfo Post;
+
     float CooldownTimerLikes = 0.0f;
     float CooldownTimerComments = 0.0f;
     float CooldownTimerShares = 0.0f;
@@ -45,7 +47,7 @@ public class NewsFeed : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        PostInfo Post = GameManager.Instance.GetNextPostInfo();
+        Post = GameManager.Instance.GetNextPostInfo();
 
         LikesPerSecond = Post.LikesPerSecond;
         CommentsPerSecond = Post.CommentsPerSecond;
@@ -161,7 +163,7 @@ public class NewsFeed : MonoBehaviour
 
     void OnFake()
     {
-        GameManager.Instance.OnPostJudged(TrueOrFalseValue.False, transform.parent);
+        GameManager.Instance.OnPostJudged(TrueOrFalseValue.False, transform.parent, Post);
         ExitTimer = ExitAnimationTime;
         ExitDirection = -1.0f;
         DestinedForFake = true;
@@ -169,7 +171,7 @@ public class NewsFeed : MonoBehaviour
 
     void OnReal()
     {
-        GameManager.Instance.OnPostJudged(TrueOrFalseValue.True, transform.parent);
+        GameManager.Instance.OnPostJudged(TrueOrFalseValue.True, transform.parent, Post);
         ExitTimer = ExitAnimationTime;
         ExitDirection = 1.0f;
         DestinedForReal = true;
