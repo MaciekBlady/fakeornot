@@ -12,4 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10a2f8a09fa3c9b42bfb12ef9bced8b5, type: 3}
   m_Name: MapData
   m_EditorClassIdentifier: Assembly-CSharp::MapInfo
-  Data: []
+  Data:
+  - ConditionalData:
+    - Image: {fileID: 4537161949114563147, guid: 06c2f70c29f5eb34187bd5ff2ac0e8ae, type: 3}
+      Conditions:
+      - KlikusBambikusArrives
+    - Image: {fileID: -671310548911159116, guid: aa989a6080b11db41b937011cbbfc96d, type: 3}
+      Conditions:
+      - SprzataczkaSieWywalila
+    - Image: {fileID: 6577139853915007802, guid: 28787f68c2938104fb0cc6936a7c0b15, type: 3}
+      Conditions:
+      - SprzataczkaSieNieWywalila
+    - Image: {fileID: 2091154152883323003, guid: 56bc41e8d4761504892f6e1364a3c236, type: 3}
+      Conditions:
+      - ZatloczonyKorytarz
+    DefaultSprite: {fileID: -8096919804569477595, guid: dd18933bf31d17c41b0e0aa5ecce3bb0, type: 3}

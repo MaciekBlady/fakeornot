@@ -26,6 +26,9 @@ public class GameManager : ASingleton<GameManager>
     private GameObject NewsFeed;
 
     [SerializeField]
+    private GameObject CharacterRig;
+
+    [SerializeField]
     private float m_EvaluationMeterTickValue = 0.04f;
 
     [SerializeField]
@@ -62,6 +65,7 @@ public class GameManager : ASingleton<GameManager>
     private float NotificationTimer;
     private List<NotificationConsequence> NotificationQueue = new List <NotificationConsequence>();
 
+    private HashSet<PostInfo> AlreadyShownPosts = new HashSet<PostInfo>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -131,25 +135,34 @@ public class GameManager : ASingleton<GameManager>
             {
                 if (!Info.IsRetriggerable)
                 {
-                    if (Events.Contains(Info.OnFalseSelectedEvent.EventToAdd) || Events.Contains(Info.OnTrueSelectedEvent.EventToAdd))
+                    if (AlreadyShownPosts.Contains(Info))
                     {
                         continue;
                     }
                 }
-
                 ValidPosts.Add(Info);
             }
         }
         int PostIndex = UnityEngine.Random.Range(0, ValidPosts.Count);
         if (PostIndex >= 0 && PostIndex < ValidPosts.Count)
         {
+            CallPostAppearedEvents(ValidPosts[PostIndex]);
             return ValidPosts[PostIndex];
         }
         return new PostInfo();
     }
 
+    void CallPostAppearedEvents(PostInfo CurrentPost)
+    {
+        foreach (string Event in CurrentPost.OnPostAppearedEvents)
+        {
+            AddEvent(Event);
+        }
+    }
+
     public void OnPostJudged(TrueOrFalseValue TrueOrFalse, Transform NewsFeedParent, PostInfo CurrentPost)
     {
+        AlreadyShownPosts.Add(CurrentPost);
         switch (TrueOrFalse)
         {
             case TrueOrFalseValue.True:
@@ -171,7 +184,11 @@ public class GameManager : ASingleton<GameManager>
                 break;
         }
 
-        
+        foreach (string Event in CurrentPost.OnPostAppearedEvents)
+        {
+            RemoveEvent(Event);
+        }
+
         if (TrueOrFalse == CurrentPost.CorrectTrueOrFalse)
         {
             UpdateMeter(m_EvaluationMeterFailurePenalty);
@@ -203,6 +220,10 @@ public class GameManager : ASingleton<GameManager>
 
     void AddEvent(string Event)
     {
+        if (Event == string.Empty)
+        {
+            return;
+        }
         Events.Add(Event);
     }
     
@@ -300,6 +321,8 @@ public class GameManager : ASingleton<GameManager>
         {
             AddEvent(Event);
         }
+
+        StartVisitorTimer();
     }
 
 }

@@ -49,3 +49,11 @@ MonoBehaviour:
   CharacterData: {fileID: 11400000, guid: 38bf1004c8ad34a44b0441b27ea7532c, type: 2}
   Events: []
   NewsFeed: {fileID: 6742115157747069103, guid: 670cc1cecdef0f74f8f557f323b4a5e1, type: 3}
+  CharacterRig: {fileID: 3043233372567764649, guid: 87a1b321743be6f4c8548af229195a06, type: 3}
+  m_EvaluationMeterTickValue: 0.04
+  m_EvaluationMeterFailurePenalty: 20
+  m_EvaluationMeterSuccessBonus: -5
+  m_EvaluationMeterLimit: 100
+  IsCharacterIrritated: 0
+  IsCharacterTalking: 0
+  IsCharacterWalkOut: 0
