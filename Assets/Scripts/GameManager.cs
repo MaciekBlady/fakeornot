@@ -63,7 +63,7 @@ public class GameManager : ASingleton<GameManager>
 
     public bool IsCharacterIrritated = false;
     public bool IsCharacterTalking = false;
-    public bool IsCharacterWalkOut = false;
+    //public bool IsCharacterWalkOut = false;
 
     private PostInfo CurrentPost;
 
@@ -307,7 +307,7 @@ public class GameManager : ASingleton<GameManager>
 
     void NewVisitor(CharacterInfo Visitor)
     {
-        IsCharacterWalkOut = false;
+        //IsCharacterWalkOut = false;
         GameObject CharacterObject = Instantiate(CharacterRig, new Vector3(0, 0, 0), Quaternion.identity);
         Character CharComp = CharacterObject.GetComponent<Character>();
         if (CharComp != null)
@@ -320,7 +320,7 @@ public class GameManager : ASingleton<GameManager>
     void OnCharacterFinishedTalking(CharacterInfo Char, bool WasIgnored)
     {
         StartVisitorTimer();
-        IsCharacterWalkOut = true;
+        //IsCharacterWalkOut = true;
 
         foreach (NotificationConsequence Notification in Char.OnCharacterIgnoredConsequences)
         {

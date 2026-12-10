@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System;
+using System.Collections;
 
 public class Character : MonoBehaviour
 {
@@ -21,6 +22,8 @@ public class Character : MonoBehaviour
 
     private AudioSource m_AudioSource;
 
+    private bool m_IsCharacterWalkOut = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -39,7 +42,7 @@ public class Character : MonoBehaviour
     {
         m_Animator.SetBool("Irritated", GameManager.Instance.IsCharacterIrritated);
         m_Animator.SetBool("Talking", GameManager.Instance.IsCharacterTalking);
-        m_Animator.SetBool("WalkOut", GameManager.Instance.IsCharacterWalkOut);
+        m_Animator.SetBool("WalkOut", m_IsCharacterWalkOut);
 
         if (SayCooldown <= 0.0f)
         {
@@ -47,7 +50,7 @@ public class Character : MonoBehaviour
             {
                 if (CurrentIrritatedOneLinerIndex >= CharacterData.OnCharacterIgnoredTexts.Length)
                 {
-                    OnCharacterFinishedTalking.Invoke(CharacterData, true);
+                    TriggerCharacterWalkout();
                     return;
                 }
 
@@ -71,7 +74,8 @@ public class Character : MonoBehaviour
             }
             else if (CurrentStoryLineIndex >= CharacterData.Dialogue.Length)
             {
-                OnCharacterFinishedTalking.Invoke(CharacterData, false);
+                TriggerCharacterWalkout();
+                //OnCharacterFinishedTalking.Invoke(CharacterData, false);
             }
         }
         
@@ -98,5 +102,24 @@ public class Character : MonoBehaviour
                 m_AudioSource.PlayOneShot(CharacterData.VoiceTemplate.Gibberish[UnityEngine.Random.Range(0, CharacterData.VoiceTemplate.Gibberish.Count)]);
             }
         }
+    }
+
+    private void TriggerCharacterWalkout()
+    {
+        if (m_IsCharacterWalkOut)
+        {
+            return;
+        }
+
+        m_IsCharacterWalkOut = true;
+        StartCoroutine(DelayedDestroy());
+    }
+
+    IEnumerator DelayedDestroy()
+    {
+        yield return new WaitForSeconds(2.0f);
+
+        OnCharacterFinishedTalking.Invoke(CharacterData, false);
+        Destroy(gameObject);
     }
 }

@@ -252,7 +252,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -4138132403644878902, guid: 9fda4a80f3942bb45b6fe899c6cda191, type: 3}
+  m_Sprite: {fileID: -855298285791758126, guid: 4ad966685afd89846a9214a6e1856a27, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -384,11 +384,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::IntroSequence
   m_Sprites:
-  - {fileID: 6274521495134272306, guid: 0a58ad15a72328e4eb20bf614bc67a86, type: 3}
-  - {fileID: -671310548911159116, guid: aa989a6080b11db41b937011cbbfc96d, type: 3}
-  - {fileID: -1314962860585886472, guid: b87e7d926d4e0464694d796107847c6c, type: 3}
-  - {fileID: -4138132403644878902, guid: 9fda4a80f3942bb45b6fe899c6cda191, type: 3}
-  - {fileID: 4698412877946725707, guid: 5a18ed6b39da20241b403223d53651f2, type: 3}
+  - {fileID: -855298285791758126, guid: 4ad966685afd89846a9214a6e1856a27, type: 3}
+  - {fileID: 6937817954938267909, guid: 87055c93969dc5641b62abf3bf6bc4b8, type: 3}
+  - {fileID: -6470460504253458178, guid: fbbe98df49b8d3548bc300d8c9de830f, type: 3}
   m_Subtitles:
   - 'Rok 2020 '
   - "Z internetu korzysta ka\u017Cdy"
