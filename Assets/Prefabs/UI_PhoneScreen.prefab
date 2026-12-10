@@ -87,7 +87,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 0
+  m_PresetInfoIsWorld: 1
 --- !u!114 &7678685362275882508
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -687,6 +687,26 @@ PrefabInstance:
     - target: {fileID: 6742115157747069103, guid: 670cc1cecdef0f74f8f557f323b4a5e1, type: 3}
       propertyPath: m_Name
       value: UI_NewsFeed
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405021089202480233, guid: 670cc1cecdef0f74f8f557f323b4a5e1, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405021089202480233, guid: 670cc1cecdef0f74f8f557f323b4a5e1, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405021089202480233, guid: 670cc1cecdef0f74f8f557f323b4a5e1, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405021089202480233, guid: 670cc1cecdef0f74f8f557f323b4a5e1, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7405021089202480233, guid: 670cc1cecdef0f74f8f557f323b4a5e1, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7510471861925527432, guid: 670cc1cecdef0f74f8f557f323b4a5e1, type: 3}
       propertyPath: m_AnchorMax.y

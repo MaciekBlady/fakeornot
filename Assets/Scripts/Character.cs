@@ -75,7 +75,6 @@ public class Character : MonoBehaviour
             else if (CurrentStoryLineIndex >= CharacterData.Dialogue.Length)
             {
                 TriggerCharacterWalkout();
-                //OnCharacterFinishedTalking.Invoke(CharacterData, false);
             }
         }
         

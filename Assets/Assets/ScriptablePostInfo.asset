@@ -248,7 +248,7 @@ MonoBehaviour:
     - PaniBasiaSieWywalilaFake
     PostTitle: "Pani wo\u017Ana ca\u0142a i zdrowa! W artykule wyja\u015Bniamy, co
       tak naprawd\u0119 si\u0119 zdarzy\u0142o"
-    PostPhoto: {fileID: 0}
+    PostPhoto: {fileID: -4694639358121332734, guid: 25cf67582a66a2441811c8f4b76e8329, type: 3}
     PostText: "Pani Basia jak co dzie\u0144 mopowa\u0142a pod\u0142og\u0119 (za co
       redakcja jak i ca\u0142a spo\u0142eczno\u015B\u0107 pozostaj\u0105 niezmiernie
       wdzi\u0119czne), kiedy zadzwoni\u0142 telefon - odebra\u0142a, a wtedy\u2026"
@@ -321,10 +321,10 @@ MonoBehaviour:
         SecondsToWait: 5
         CurrentTime: 0
     OnPostAppearedEvents: []
-  - IsRetriggerable: 0
+  - IsRetriggerable: 1
     Conditions: []
     PostTitle: "Trendsetterzy w akcji! Nasza szko\u0142a wzorem dla innych!"
-    PostPhoto: {fileID: 0}
+    PostPhoto: {fileID: -5942258314830979927, guid: 4df2273f283050f4192fcee7541a8471, type: 3}
     PostText: "Sfrustrowany z\u0142\u0105 ocen\u0105 ucze\u0144 klasy 7b wyrzuci\u0142
       podrecznik przez okno - wrzucone do sieci nagranie sta\u0142o si\u0119 viralem,
       a ch\u0142opak zosta\u0142 wzorem dla uczni\xF3w w ca\u0142ym kraju!"
@@ -345,10 +345,10 @@ MonoBehaviour:
         CurrentTime: 0
     OnPostAppearedEvents:
     - PodrecznikiPrzezOkno
-  - IsRetriggerable: 0
+  - IsRetriggerable: 1
     Conditions: []
     PostTitle: "Kukiriniarze s\u0105 w\u015Br\xF3d nas, to szalone!"
-    PostPhoto: {fileID: 0}
+    PostPhoto: {fileID: -3242297933515420801, guid: ab262252f1c7920499efe9a213f78951, type: 3}
     PostText: "Nasz wuefista Pan Adam by\u0142 widziany pod szko\u0142\u0105 Z HULAJNOG\u0104
       ELEKTRYCZN\u0104! \u015Awiadkowie twierdz\u0105, \u017Ce by\u0142 szybszy od
       b\u0142yskawicy!"
@@ -404,7 +404,7 @@ MonoBehaviour:
         SecondsToWait: 2
         CurrentTime: 0
     OnPostAppearedEvents: []
-  - IsRetriggerable: 0
+  - IsRetriggerable: 1
     Conditions: []
     PostTitle: "Nocowania w szkole wreszcie mo\u017Cliwe! "
     PostPhoto: {fileID: 7589731307174238665, guid: 6672cf4c89eaea74d88e99aab5e6140d, type: 3}
@@ -429,7 +429,7 @@ MonoBehaviour:
       EventToAdd: 
       Consequences: []
     OnPostAppearedEvents: []
-  - IsRetriggerable: 0
+  - IsRetriggerable: 1
     Conditions: []
     PostTitle: "Telefon to te\u017C sztuka! Jego miejsce jest w galerii!"
     PostPhoto: {fileID: -2744035676114042047, guid: aa51e3d0c747c0a49a19c949dec528fe, type: 3}
