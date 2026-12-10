@@ -36,7 +36,7 @@ MonoBehaviour:
     Conditions: []
     PostTitle: "Tajne obrady nauczycieli!!! Wiemy co nauczyciele my\u015Bl\u0105
       o Tobie!!! "
-    PostPhoto: {fileID: 0}
+    PostPhoto: {fileID: -3242297933515420801, guid: ab262252f1c7920499efe9a213f78951, type: 3}
     PostText: "Wyciek\u0142o nagranie z tajnych obrad nauczycieli - wiemy, \u017Ce
       omawiali sprawy uczni\xF3w!"
     LikesPerSecond: 0
@@ -54,7 +54,7 @@ MonoBehaviour:
     Conditions:
     - NauczycieleMajaOpinieOUczniach
     PostTitle: "Ofiar\u0105 pom\xF3wie\u0144 nauczycieli pad\u0142a Kasia!"
-    PostPhoto: {fileID: 0}
+    PostPhoto: {fileID: -3242297933515420801, guid: ab262252f1c7920499efe9a213f78951, type: 3}
     PostText: "Wyciek\u0142o nagranie z tajnych obrad nauczycieli - wiemy, \u017Ce
       omawiali sprawy uczni\xF3w!"
     LikesPerSecond: 0
@@ -140,7 +140,7 @@ MonoBehaviour:
   - IsRetriggerable: 0
     Conditions: []
     PostTitle: "Awaria wodoci\u0105g\xF3w -szko\u0142a zamkni\u0119ta!"
-    PostPhoto: {fileID: 0}
+    PostPhoto: {fileID: -2297428764853855066, guid: a97c34f75167352419a859596765b626, type: 3}
     PostText: "Szambo wybi\u0142o, szko\u0142\u0119 zalewa, a dyrekcja prosi o sprawn\u0105
       ewakuacj\u0119. Budynek pozostanie zamkni\u0119ty przez najbli\u017Cszy tydzie\u0144."
     LikesPerSecond: 0
@@ -171,7 +171,7 @@ MonoBehaviour:
     Conditions:
     - SzkolaBardziejZalana
     PostTitle: "szko\u0142a zalana- czekamy na dalsze informacje!"
-    PostPhoto: {fileID: 0}
+    PostPhoto: {fileID: -3237867493476974895, guid: 75b24d07096aef54aafed964ed8852d8, type: 3}
     PostText: "wci\u0105\u017C nie wiemy co wydarzy\u0142o si\u0119 w szkole nr 3,
       jednak wiadomo\u015Bci od uczni\xF3w s\u0105 alarmuj\u0105ce"
     LikesPerSecond: 0
@@ -207,7 +207,7 @@ MonoBehaviour:
   - IsRetriggerable: 0
     Conditions: []
     PostTitle: "Z\u0142amania i pot\u0142uczenia - w szkole jest niebezpiecznie!"
-    PostPhoto: {fileID: 0}
+    PostPhoto: {fileID: 9204030617544717811, guid: 4c2504e659cc7d242b3e17042e2fc069, type: 3}
     PostText: "Szkolna wo\u017Ana, Pani Basia trafi\u0142a do szpitala ze z\u0142aman\u0105
       nog\u0105! Uwa\u017Cajcie na korytarzach!"
     LikesPerSecond: 4
