@@ -19,11 +19,27 @@ MonoBehaviour:
       - KlikusBambikusArrives
     - Image: {fileID: -671310548911159116, guid: aa989a6080b11db41b937011cbbfc96d, type: 3}
       Conditions:
-      - SprzataczkaSieWywalila
-    - Image: {fileID: 6577139853915007802, guid: 28787f68c2938104fb0cc6936a7c0b15, type: 3}
-      Conditions:
-      - SprzataczkaSieNieWywalila
+      - SzamboWybiloZaznaczoneFake
     - Image: {fileID: 2091154152883323003, guid: 56bc41e8d4761504892f6e1364a3c236, type: 3}
       Conditions:
       - ZatloczonyKorytarz
-    DefaultSprite: {fileID: -8096919804569477595, guid: dd18933bf31d17c41b0e0aa5ecce3bb0, type: 3}
+    DefaultSprite: {fileID: 2091154152883323003, guid: 56bc41e8d4761504892f6e1364a3c236, type: 3}
+  - ConditionalData:
+    - Image: {fileID: 2054730959975172987, guid: eb6788524a00e5949a227aad325d3106, type: 3}
+      Conditions:
+      - PodrecznikiPrzezOkno
+    - Image: {fileID: 6611001817910888660, guid: a9c12a21a23f13846baf237f694d6d61, type: 3}
+      Conditions:
+      - SzamboWybilo
+    - Image: {fileID: -1314962860585886472, guid: b87e7d926d4e0464694d796107847c6c, type: 3}
+      Conditions:
+      - SzamboWybiloZaznaczoneFake
+    - Image: {fileID: 4698412877946725707, guid: 5a18ed6b39da20241b403223d53651f2, type: 3}
+      Conditions:
+      - PostWuefistaJestKukiriniarzem
+    DefaultSprite: {fileID: -4138132403644878902, guid: 9fda4a80f3942bb45b6fe899c6cda191, type: 3}
+  - ConditionalData:
+    - Image: {fileID: 902358976658818489, guid: 59d49ddceb232aa4da0ea29a9627175f, type: 3}
+      Conditions:
+      - WybuchChemiczny
+    DefaultSprite: {fileID: 6274521495134272306, guid: 0a58ad15a72328e4eb20bf614bc67a86, type: 3}
