@@ -8,13 +8,15 @@ public class LittleMotion : MonoBehaviour
     float PositionSpread = 0.1f;
     float PositionPhase = 1.0f;
 
+    public float Strength = 1.0f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         Speed = Random.Range(5.5f, 8.5f);
 
-        AngleSpread = Random.Range(5.0f, 5.0f);
-        PositionSpread = Random.Range(2.0f, 10.0f);
+        AngleSpread = Random.Range(5.0f, 5.0f) * Strength;
+        PositionSpread = Random.Range(2.0f, 10.0f) * Strength;
 
         AnglePhase = Random.Range(0.0f, 2.0f * Mathf.PI);
         PositionPhase = Random.Range(0.0f, 2.0f * Mathf.PI);

@@ -8,6 +8,15 @@ public class DialogueBox : MonoBehaviour
 
     CanvasGroup DialogueCanvas;
 
+    public void SetText(string text)
+    {
+        TMPro.TextMeshProUGUI TextComponent = gameObject.GetComponentInChildren<TMPro.TextMeshProUGUI>();
+        if (TextComponent != null)
+        {
+            TextComponent.text = text;
+        }
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
