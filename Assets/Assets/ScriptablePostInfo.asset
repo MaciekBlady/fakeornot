@@ -17,7 +17,7 @@ MonoBehaviour:
     Conditions: []
     PostTitle: "Geniusze pij\u0105 zielon\u0105 herbat\u0119! Badania udowodni\u0142y
       \u017Ce\u2026"
-    PostPhoto: {fileID: -1145127734583028678, guid: bc9b5832bcf29ac4583d578b4115dc7a, type: 3}
+    PostPhoto: {fileID: -6605953090026939122, guid: 2a2072428216bce448d5b87ebd26dbb2, type: 3}
     PostText: "Naukowcy wykazali zwi\u0105zek mi\u0119dzy dobrymi wynikami w nauce,
       a piciem zielonej herbaty. Prawie 90% wybitnych uczni\xF3w deklaruje, \u017Ce
       dziennie spo\u017Cywa minimum fili\u017Cank\u0119"
@@ -88,7 +88,7 @@ MonoBehaviour:
   - IsRetriggerable: 0
     Conditions: []
     PostTitle: "Nasza szko\u0142a zmienia patrona! Zostanie nim streamer Kliku\u015BBambiku\u015B!"
-    PostPhoto: {fileID: 0}
+    PostPhoto: {fileID: -5942258314830979927, guid: 4df2273f283050f4192fcee7541a8471, type: 3}
     PostText: 
     LikesPerSecond: 1
     CommentsPerSecond: 0
@@ -111,7 +111,7 @@ MonoBehaviour:
     - KlikusBambikusWillCome
     PostTitle: "Kliku\u015BBambiku\u015B obwieszcza: \u201Codwiedz\u0119 t\u0119
       szko\u0142\u0119!\u201D"
-    PostPhoto: {fileID: 0}
+    PostPhoto: {fileID: -5942258314830979927, guid: 4df2273f283050f4192fcee7541a8471, type: 3}
     PostText: "Z dum\u0105 informujemy, \u017Ce ju\u017C w przysz\u0142y poniedzia\u0142ek
       b\u0119dziemy go\u015Bci\u0107 w naszych murach znanego streamera!"
     LikesPerSecond: 2
@@ -204,3 +204,261 @@ MonoBehaviour:
         CurrentTime: 0
     OnPostAppearedEvents:
     - SzamboWybiloZaznaczoneFake
+  - IsRetriggerable: 0
+    Conditions: []
+    PostTitle: "Z\u0142amania i pot\u0142uczenia - w szkole jest niebezpiecznie!"
+    PostPhoto: {fileID: 0}
+    PostText: "Szkolna wo\u017Ana, Pani Basia trafi\u0142a do szpitala ze z\u0142aman\u0105
+      nog\u0105! Uwa\u017Cajcie na korytarzach!"
+    LikesPerSecond: 4
+    CommentsPerSecond: 6
+    SharesPerSecond: 5
+    CorrectTrueOrFalse: 1
+    OnTrueSelectedEvent:
+      EventToAdd: 
+      Consequences:
+      - CharacterName: Rodzice Ani
+        NotificationText: "W szkole jest niebezpiecznie, rz\u0105dam zado\u015B\u0107uczynienia..."
+        SecondsToWait: 4
+        CurrentTime: 0
+      - CharacterName: Rodzice Marka
+        NotificationText: Wypisujemy dziecko!
+        SecondsToWait: 6
+        CurrentTime: 0
+      - CharacterName: Rodzice Zosi
+        NotificationText: "\u017Begnamy, wasza szko\u0142a jest niebezpieczna!"
+        SecondsToWait: 8
+        CurrentTime: 0
+      - CharacterName: Rodzice Antka
+        NotificationText: "Rz\u0105dam rozmowy z dyrektorem!"
+        SecondsToWait: 10
+        CurrentTime: 0
+    OnFalseSelectedEvent:
+      EventToAdd: PaniBasiaSieWywalilaFake
+      Consequences:
+      - CharacterName: Pani Dyrektor
+        NotificationText: "Pani Basi co\u015B si\u0119 sta\u0142o? Przed chwil\u0105
+          z ni\u0105 rozmawia\u0142am?!"
+        SecondsToWait: 3
+        CurrentTime: 0
+    OnPostAppearedEvents:
+    - MokraPodloga
+  - IsRetriggerable: 0
+    Conditions:
+    - PaniBasiaSieWywalilaFake
+    PostTitle: "Pani wo\u017Ana ca\u0142a i zdrowa! W artykule wyja\u015Bniamy, co
+      tak naprawd\u0119 si\u0119 zdarzy\u0142o"
+    PostPhoto: {fileID: 0}
+    PostText: "Pani Basia jak co dzie\u0144 mopowa\u0142a pod\u0142og\u0119 (za co
+      redakcja jak i ca\u0142a spo\u0142eczno\u015B\u0107 pozostaj\u0105 niezmiernie
+      wdzi\u0119czne), kiedy zadzwoni\u0142 telefon - odebra\u0142a, a wtedy\u2026"
+    LikesPerSecond: 4
+    CommentsPerSecond: 6
+    SharesPerSecond: 5
+    CorrectTrueOrFalse: 0
+    OnTrueSelectedEvent:
+      EventToAdd: 
+      Consequences: []
+    OnFalseSelectedEvent:
+      EventToAdd: 
+      Consequences:
+      - CharacterName: Pani Dyrektor
+        NotificationText: "naprawd\u0119 co\u015B jej si\u0119 sta\u0142o?!"
+        SecondsToWait: 2
+        CurrentTime: 0
+    OnPostAppearedEvents:
+    - PaniBasiaStawiaZnak
+  - IsRetriggerable: 0
+    Conditions: []
+    PostTitle: "dyrektorka naszej szko\u0142y now\u0105 ministr\u0105 edukacji!"
+    PostPhoto: {fileID: -2343300633573698347, guid: 8ad6b308d190d3d4c90cc40c1fd460af, type: 3}
+    PostText: "Z dum\u0105 informujemy, \u017Ce Pani Ania dosta\u0142a nominacj\u0119
+      na ministr\u0119 edukacji,  w zwi\u0105zku z czym rezygnuje z funkcji dyrektorki!
+      \u017Byczymy sukces\xF3w na nowej drodze \u017Cycia"
+    LikesPerSecond: 4
+    CommentsPerSecond: 6
+    SharesPerSecond: 5
+    CorrectTrueOrFalse: 0
+    OnTrueSelectedEvent:
+      EventToAdd: 
+      Consequences: []
+    OnFalseSelectedEvent:
+      EventToAdd: 
+      Consequences:
+      - CharacterName: Pani Dyrektor
+        NotificationText: "co to ma znaczy\u0107?!"
+        SecondsToWait: 1
+        CurrentTime: 0
+    OnPostAppearedEvents: []
+  - IsRetriggerable: 0
+    Conditions: []
+    PostTitle: "Kult lataj\u0105cego potwora spaghetti u nas w szkole!"
+    PostPhoto: {fileID: 1449677625713395318, guid: 50cf4149e64aa91469cc2f3d3a5fe872, type: 3}
+    PostText: "fascynuj\u0105ce rozmowy z wyznawcami lataj\u0105cego potwora spaghetti
+      - zapraszamy do lektury"
+    LikesPerSecond: 2
+    CommentsPerSecond: 3
+    SharesPerSecond: 1
+    CorrectTrueOrFalse: 0
+    OnTrueSelectedEvent:
+      EventToAdd: 
+      Consequences: []
+    OnFalseSelectedEvent:
+      EventToAdd: 
+      Consequences:
+      - CharacterName: Pani Dyrektor
+        NotificationText: "Mam nadziej\u0119, \u017Ce to by\u0142a pomy\u0142ka i
+          przeprosi Pan dotkni\u0119tych dyskryminacj\u0105 uczni\xF3w"
+        SecondsToWait: 1
+        CurrentTime: 0
+      - CharacterName: Pani Dyrektor
+        NotificationText: "Jestem tolerancyjna jak mog\u0119, ale\u2026 "
+        SecondsToWait: 3
+        CurrentTime: 0
+      - CharacterName: Pani Dyrektor
+        NotificationText: "Zapraszam na rozmow\u0119 - musimy przedyskutowa\u0107
+          kwesti\u0119 pa\u0144skiego dalszego zatrudnienia"
+        SecondsToWait: 5
+        CurrentTime: 0
+    OnPostAppearedEvents: []
+  - IsRetriggerable: 0
+    Conditions: []
+    PostTitle: "Trendsetterzy w akcji! Nasza szko\u0142a wzorem dla innych!"
+    PostPhoto: {fileID: 0}
+    PostText: "Sfrustrowany z\u0142\u0105 ocen\u0105 ucze\u0144 klasy 7b wyrzuci\u0142
+      podrecznik przez okno - wrzucone do sieci nagranie sta\u0142o si\u0119 viralem,
+      a ch\u0142opak zosta\u0142 wzorem dla uczni\xF3w w ca\u0142ym kraju!"
+    LikesPerSecond: 1
+    CommentsPerSecond: 0
+    SharesPerSecond: 1
+    CorrectTrueOrFalse: 0
+    OnTrueSelectedEvent:
+      EventToAdd: 
+      Consequences: []
+    OnFalseSelectedEvent:
+      EventToAdd: 
+      Consequences:
+      - CharacterName: "Pani Wo\u017Ana"
+        NotificationText: "Jak to fake! Przecie\u017C mi w\u0142a\u015Bnie ksi\u0105\u017Cka
+          na g\u0142ow\u0119 spad\u0142a!"
+        SecondsToWait: 3
+        CurrentTime: 0
+    OnPostAppearedEvents:
+    - PodrecznikiPrzezOkno
+  - IsRetriggerable: 0
+    Conditions: []
+    PostTitle: "Kukiriniarze s\u0105 w\u015Br\xF3d nas, to szalone!"
+    PostPhoto: {fileID: 0}
+    PostText: "Nasz wuefista Pan Adam by\u0142 widziany pod szko\u0142\u0105 Z HULAJNOG\u0104
+      ELEKTRYCZN\u0104! \u015Awiadkowie twierdz\u0105, \u017Ce by\u0142 szybszy od
+      b\u0142yskawicy!"
+    LikesPerSecond: 3
+    CommentsPerSecond: 2
+    SharesPerSecond: 1
+    CorrectTrueOrFalse: 0
+    OnTrueSelectedEvent:
+      EventToAdd: 
+      Consequences: []
+    OnFalseSelectedEvent:
+      EventToAdd: 
+      Consequences:
+      - CharacterName: Push Notification
+        NotificationText: "Wypadek z udzia\u0142em hulajnogi elektrycznej, winny:
+          nauczyciel wf"
+        SecondsToWait: 5
+        CurrentTime: 0
+    OnPostAppearedEvents:
+    - PostWuefistaJestKukiriniarzem
+  - IsRetriggerable: 0
+    Conditions: []
+    PostTitle: "Minister edukacji zarz\u0105dza tydzie\u0144 wolnego z okazji premiery
+      nowej gry video"
+    PostPhoto: {fileID: 1778190739202025322, guid: 8e52259cff7594545bb3ab6fdd8f2ccd, type: 3}
+    PostText: "Skoro ministerstwo pozwala, korzystajcie ile mo\u017Cecie! Od poniedzia\u0142ku
+      szko\u0142a b\u0119dzie pusta!"
+    LikesPerSecond: 4
+    CommentsPerSecond: 3
+    SharesPerSecond: 2
+    CorrectTrueOrFalse: 1
+    OnTrueSelectedEvent:
+      EventToAdd: 
+      Consequences:
+      - CharacterName: Pani Dyrektor
+        NotificationText: "Nie by\u0142o takiego og\u0142oszenia"
+        SecondsToWait: 2
+        CurrentTime: 0
+      - CharacterName: Pani Dyrektor
+        NotificationText: 'O co chodzi? '
+        SecondsToWait: 4
+        CurrentTime: 0
+      - CharacterName: Pani Dyrektor
+        NotificationText: 'Popraw to, szybko! '
+        SecondsToWait: 6
+        CurrentTime: 0
+    OnFalseSelectedEvent:
+      EventToAdd: 
+      Consequences:
+      - CharacterName: Pani Dyrektor
+        NotificationText: "Dobra robota, chocia\u017C\u2026 w sumie to wolne by si\u0119
+          przyda\u0142o - sama bym pogra\u0142a."
+        SecondsToWait: 2
+        CurrentTime: 0
+    OnPostAppearedEvents: []
+  - IsRetriggerable: 0
+    Conditions: []
+    PostTitle: "Nocowania w szkole wreszcie mo\u017Cliwe! "
+    PostPhoto: {fileID: 7589731307174238665, guid: 6672cf4c89eaea74d88e99aab5e6140d, type: 3}
+    PostText: "Samorz\u0105d przeg\u0142osowa\u0142 zmian\u0119 regulaminu szko\u0142y
+      - ju\u017C wkr\xF3tce nocowanki stan\u0105 si\u0119 naszym prawem!"
+    LikesPerSecond: 1
+    CommentsPerSecond: 2
+    SharesPerSecond: 1
+    CorrectTrueOrFalse: 1
+    OnTrueSelectedEvent:
+      EventToAdd: 
+      Consequences:
+      - CharacterName: Pani Dyrektor
+        NotificationText: "czemu uczniowie przynosz\u0105 do szko\u0142y \u015Bpiwory?"
+        SecondsToWait: 2
+        CurrentTime: 0
+      - CharacterName: Pani Dyrektor
+        NotificationText: "przecie\u017C dyrekcja nie wyrazi\u0142a zgody?!"
+        SecondsToWait: 5
+        CurrentTime: 0
+    OnFalseSelectedEvent:
+      EventToAdd: 
+      Consequences: []
+    OnPostAppearedEvents: []
+  - IsRetriggerable: 0
+    Conditions: []
+    PostTitle: "Telefon to te\u017C sztuka! Jego miejsce jest w galerii!"
+    PostPhoto: {fileID: -2744035676114042047, guid: aa51e3d0c747c0a49a19c949dec528fe, type: 3}
+    PostText: "Uczennica naszej szko\u0142y to znana artystka! Od roku dzieli si\u0119
+      swoj\u0105 tw\xF3rczo\u015Bci\u0105 w mediach i komentuje otaczaj\u0105c\u0105
+      nas rzeczywisto\u015B\u0107, -\u201CMona Lis\u0119 mo\u017Cemy dzi\u015B na
+      spokojnie zast\u0105pi\u0107 smartfonem\u201D o\u015Bwiadcza tw\xF3rczyni"
+    LikesPerSecond: 3
+    CommentsPerSecond: 2
+    SharesPerSecond: 1
+    CorrectTrueOrFalse: 1
+    OnTrueSelectedEvent:
+      EventToAdd: 
+      Consequences:
+      - CharacterName: Pani Dyrektor
+        NotificationText: "patrz\u0119 na list\u0119 uczni\xF3w\u2026 Kto\u015B taki
+          wgl. Istnieje?"
+        SecondsToWait: 2
+        CurrentTime: 0
+      - CharacterName: Pani Dyrektor
+        NotificationText: "Dzwoni\u0142a telewizja - chc\u0105 zrobi\u0107 wywiad,
+          a ja nadal nie wiem kto to jest?"
+        SecondsToWait: 5
+        CurrentTime: 0
+      - CharacterName: Pani Dyrektor
+        NotificationText: "To fake - za co ja ci p\u0142ac\u0119?!?!?!"
+        SecondsToWait: 7
+        CurrentTime: 0
+    OnFalseSelectedEvent:
+      EventToAdd: 
+      Consequences: []
+    OnPostAppearedEvents: []
