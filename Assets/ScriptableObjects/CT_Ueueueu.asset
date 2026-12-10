@@ -12,5 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34f1281eb8492164d965d3c6153acbad, type: 3}
   m_Name: CT_Ueueueu
   m_EditorClassIdentifier: Assembly-CSharp::CharacterTemplate
-  Gibberish: []
-  Yells: []
+  Gibberish:
+  - {fileID: 8300000, guid: 1f80aeca4b6be614ba07f6fb68b3a605, type: 3}
+  - {fileID: 8300000, guid: 4b97d6d9f14aab94b867d8821ffbd7cd, type: 3}
+  - {fileID: 8300000, guid: 131cfcbbfce579d47a5fcf852e98c117, type: 3}
+  - {fileID: 8300000, guid: af4139ca9f6a18448b2f02715fe9b165, type: 3}
+  Yells:
+  - {fileID: 8300000, guid: 9d659e4dcb78c2245a0b0c15e50e121c, type: 3}
+  - {fileID: 8300000, guid: 5e23d57c3f31b1249916607aabf9e3e1, type: 3}
+  - {fileID: 8300000, guid: 662ae5e5f05c8b7468b0f7b9005ca976, type: 3}
+  - {fileID: 8300000, guid: 11cfb06d8b6486846b27dce97ebc65dc, type: 3}
+  - {fileID: 8300000, guid: 5210bf3c80b994e4a985daecce5e388d, type: 3}
+  - {fileID: 8300000, guid: 862c45cc8ce62de45b48abd7b019de31, type: 3}
+  - {fileID: 8300000, guid: 06bd35724daa60544a1fe20ceba19629, type: 3}
+  - {fileID: 8300000, guid: 14d76edeb41b12b4f83ef351f59199fd, type: 3}
+  - {fileID: 8300000, guid: 16b2582c4aaaa5343972dc8bd587431c, type: 3}
