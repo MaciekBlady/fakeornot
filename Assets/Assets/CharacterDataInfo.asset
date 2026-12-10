@@ -14,13 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
   Data:
   - VisitorID: 0
-    IsRetriggerable: 0
-    Conditions:
-    - GeniuszePijaZielonaHerbate
-    CharacterName: Pani Janina
-    CharacterSprite: {fileID: 0}
+    IsRetriggerable: 1
+    Conditions: []
+    CharacterName: Pani Jadzia
+    CharacterSprite: {fileID: 1181441795452801254, guid: f24f6543f0c06ae4f909dca0d98932ab, type: 3}
     Dialogue:
-    - "Zrobi\u0142am zapasy herbaty, teraz wszyscy j\u0105 kupuj\u0105!"
-    - "Dyrektorka postanowi\u0142a, \u017Ce od jutra b\u0119dziemy j\u0105 serwowa\u0107
-      na sto\u0142\xF3wce"
+    - "Z\u0142ociutki? "
+    - "Pomy\u015Bla\u0142am -przynios\u0119 Ci troch\u0119 herbatki.  "
+    - "Tak ci\u0119\u017Cko pracujesz! "
+    - "Patrzy\u0142am dzisiaj na gwiazdy - "
+    - "maj\u0105 pechow\u0105 konstelacj\u0119!  "
+    - "Zmieni\u0142e\u015B firanki w oknach? "
+    - 'Nie?  '
+    - 'Och, niedobrze! '
+    - "Ju\u017C wiem czemu masz z\u0142\u0105 aur\u0119 "
+    OnCharacterIgnoredTexts:
+    - 'Hej?  '
+    - "M\xF3wi\u0119 do ciebie! "
+    - "Gardzisz moj\u0105 herbat\u0105?! "
     OnEndDialogueEvents: []

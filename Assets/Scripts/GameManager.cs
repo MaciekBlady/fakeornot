@@ -47,6 +47,9 @@ public class GameManager : ASingleton<GameManager>
     [SerializeField]
     private float m_EvaluationMeterLimit = 100.0f;
 
+    [SerializeField]
+    private GameObject endScreen;
+
     private float EvaluationMeter = 0.0f;
 
 
@@ -68,11 +71,16 @@ public class GameManager : ASingleton<GameManager>
     private float SecondsToWait;
     private List<int> AlreadyVisitedIDs = new List<int>();
     private int CurrentMap = 0;
+    private Character CurrentlyVisitingCharacter;
 
-    private float NotificationTimer;
     private List<PendingNotification> NotificationQueue = new List <PendingNotification>();
 
     private HashSet<PostInfo> AlreadyShownPosts = new HashSet<PostInfo>();
+
+
+    public float timeTillDayEnd;
+     
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -86,7 +94,7 @@ public class GameManager : ASingleton<GameManager>
 
         }
 
-
+        StartVisitorTimer();
 
     }
 
@@ -117,6 +125,17 @@ public class GameManager : ASingleton<GameManager>
         }
 
         UpdateMeter(m_EvaluationMeterTickValue);
+
+        if(timeTillDayEnd > 0)
+        {
+            timeTillDayEnd -= Time.deltaTime;
+            Debug.Log(timeTillDayEnd);
+            if(timeTillDayEnd<0)
+            {
+                Debug.Log("KONIEC CZASU"); 
+                Instantiate(endScreen, new Vector3(0,0,0), Quaternion.identity);               
+            }
+        }
     }
 
     void OnDisable()
@@ -260,7 +279,7 @@ public class GameManager : ASingleton<GameManager>
 
     void StartVisitorTimer()
     {
-        SecondsToWait = UnityEngine.Random.Range(30, 80);
+        SecondsToWait = UnityEngine.Random.Range(1, 10);
         IsVisitorTimerActive = true;
     }
 
@@ -288,7 +307,23 @@ public class GameManager : ASingleton<GameManager>
 
     void NewVisitor(CharacterInfo Visitor)
     {
+        GameObject CharacterObject = Instantiate(CharacterRig, new Vector3(0, 0, 0), Quaternion.identity);
+        Character CharComp = CharacterObject.GetComponent<Character>();
+        if (CharComp != null)
+        {
+            CharComp.ApplyCharacterData(Visitor);
+            CharComp.OnCharacterFinishedTalking += OnCharacterFinishedTalking;
+        }
+    }
 
+    void OnCharacterFinishedTalking(bool Finished)
+    {
+        if (Finished)
+        {
+            StartVisitorTimer();
+        }
+
+        IsCharacterWalkOut = true;
     }
 
     void TogglePhoneShown(InputAction.CallbackContext context)

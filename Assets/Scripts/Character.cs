@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System;
 
 public class Character : MonoBehaviour
 {
@@ -13,18 +14,24 @@ public class Character : MonoBehaviour
     private int CurrentIrritatedOneLinerIndex = 0;
     private int CurrentStoryLineIndex = 0;
 
+    public Action<bool> OnCharacterFinishedTalking;
+
     public CharacterInfo CharacterData;
+    public CharacterTemplate Template;
+
+    private AudioSource m_AudioSource;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         m_Animator = gameObject.GetComponent<Animator>();
+        m_AudioSource = gameObject.GetComponent<AudioSource>();
     }
 
     public void ApplyCharacterData(CharacterInfo Data)
     {
         CharacterData = Data;
-        
+        SpriteObject.GetComponent<SpriteRenderer>().sprite = CharacterData.CharacterSprite;
     }
     
     // Update is called once per frame
@@ -38,22 +45,35 @@ public class Character : MonoBehaviour
         {
             if (GameManager.Instance.IsCharacterIrritated)
             {
+                if (CurrentIrritatedOneLinerIndex >= CharacterData.OnCharacterIgnoredTexts.Length)
+                {
+                    OnCharacterFinishedTalking.Invoke(true);
+                    Destroy(gameObject);
+                    return;
+                }
+
                 // sanitise line index
-                CurrentIrritatedOneLinerIndex = CurrentIrritatedOneLinerIndex % IrritatedOneLiners.Count;
+                CurrentIrritatedOneLinerIndex = CurrentIrritatedOneLinerIndex % CharacterData.OnCharacterIgnoredTexts.Length;
 
                 // say line
-                Say(IrritatedOneLiners[CurrentIrritatedOneLinerIndex]);
+                Say(CharacterData.OnCharacterIgnoredTexts[CurrentIrritatedOneLinerIndex], true);
 
                 // increment line index
-                CurrentIrritatedOneLinerIndex = (CurrentIrritatedOneLinerIndex + 1) % IrritatedOneLiners.Count;
+                CurrentIrritatedOneLinerIndex++;
+                
             }
             else if (CurrentStoryLineIndex < CharacterData.Dialogue.Length)
             {
                 // say line
-                Say(CharacterData.Dialogue[CurrentStoryLineIndex]);
+                Say(CharacterData.Dialogue[CurrentStoryLineIndex], false);
 
                 // increment line index
                 CurrentStoryLineIndex++;
+            }
+            else if (CurrentStoryLineIndex >= CharacterData.Dialogue.Length)
+            {
+                OnCharacterFinishedTalking.Invoke(true);
+                Destroy(gameObject);
             }
         }
         
@@ -63,13 +83,22 @@ public class Character : MonoBehaviour
         }
     }
 
-    void Say(string text)
+    void Say(string text, bool isIrritated)
     {
         if (DialogueBoxPrefab != null)
         {
             GameObject DialogueBox = Instantiate(DialogueBoxPrefab, DialogueSpawner.transform.position, Quaternion.identity);
             DialogueBox.GetComponentInChildren<DialogueBox>()?.SetText(text);
             SayCooldown = 3.0f;
+
+            if (isIrritated && CharacterData.VoiceTemplate.Yells.Count > 0)
+            {
+                m_AudioSource.PlayOneShot(CharacterData.VoiceTemplate.Yells[UnityEngine.Random.Range(0, CharacterData.VoiceTemplate.Yells.Count)]);
+            }
+            else if (!isIrritated && CharacterData.VoiceTemplate.Gibberish.Count > 0)
+            {
+                m_AudioSource.PlayOneShot(CharacterData.VoiceTemplate.Gibberish[UnityEngine.Random.Range(0, CharacterData.VoiceTemplate.Gibberish.Count)]);
+            }
         }
     }
 }
