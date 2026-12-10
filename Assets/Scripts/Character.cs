@@ -48,7 +48,6 @@ public class Character : MonoBehaviour
                 if (CurrentIrritatedOneLinerIndex >= CharacterData.OnCharacterIgnoredTexts.Length)
                 {
                     OnCharacterFinishedTalking.Invoke(CharacterData, true);
-                    Destroy(gameObject);
                     return;
                 }
 
@@ -73,7 +72,6 @@ public class Character : MonoBehaviour
             else if (CurrentStoryLineIndex >= CharacterData.Dialogue.Length)
             {
                 OnCharacterFinishedTalking.Invoke(CharacterData, false);
-                Destroy(gameObject);
             }
         }
         

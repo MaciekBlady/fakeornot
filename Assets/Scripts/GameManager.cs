@@ -307,6 +307,7 @@ public class GameManager : ASingleton<GameManager>
 
     void NewVisitor(CharacterInfo Visitor)
     {
+        IsCharacterWalkOut = false;
         GameObject CharacterObject = Instantiate(CharacterRig, new Vector3(0, 0, 0), Quaternion.identity);
         Character CharComp = CharacterObject.GetComponent<Character>();
         if (CharComp != null)
@@ -376,16 +377,7 @@ public class GameManager : ASingleton<GameManager>
         OnNewNotificationRequested.Invoke(Notification);
     }
 
-    public void EndDialogue(CharacterInfo Character)
-    {
-        foreach (string Event in Character.OnEndDialogueEvents)
-        {
-            AddEvent(Event);
-        }
-
-        StartVisitorTimer();
-    }
-
+    
 }
 
 
