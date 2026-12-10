@@ -186,8 +186,8 @@ MonoBehaviour:
         SecondsToWait: 3
         CurrentTime: 0
       - CharacterName: Pani Dyrektor
-        NotificationText: "ju\u017C wiem co si\u0119 sta\u0142o - uczniowie uszkodzili
-          infrastruktur\u0119 w sali chemicznej\u2026 gniotkiem"
+        NotificationText: "Uczniowie \u017Ale wykonali eksperyment w sali chemicznej\u2026
+          dodali do kolby gniotka!"
         SecondsToWait: 10
         CurrentTime: 0
       - CharacterName: "Ucze\u0144"
@@ -198,8 +198,8 @@ MonoBehaviour:
       EventToAdd: 
       Consequences:
       - CharacterName: Pani Dyrektor
-        NotificationText: Zerknij do sali chemicznej. Cokolwiek to jest najbardziej
-          realne!
+        NotificationText: Zerknij do sali chemicznej. Cokolwiek to jest, jest jak
+          najbardziej realne!
         SecondsToWait: 4
         CurrentTime: 0
     OnPostAppearedEvents:
