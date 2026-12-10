@@ -823,7 +823,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5177601246256672631, guid: 6cbce9e7575a70d439728cc0885a9402, type: 3}
       propertyPath: m_EvaluationMeterTickValue
-      value: 0.004
+      value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: 5177601246256672631, guid: 6cbce9e7575a70d439728cc0885a9402, type: 3}
       propertyPath: m_EvaluationMeterSuccessBonus

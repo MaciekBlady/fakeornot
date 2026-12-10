@@ -14,7 +14,7 @@ public class Character : MonoBehaviour
     private int CurrentIrritatedOneLinerIndex = 0;
     private int CurrentStoryLineIndex = 0;
 
-    public Action<bool> OnCharacterFinishedTalking;
+    public Action<CharacterInfo, bool> OnCharacterFinishedTalking;
 
     public CharacterInfo CharacterData;
     public CharacterTemplate Template;
@@ -47,7 +47,7 @@ public class Character : MonoBehaviour
             {
                 if (CurrentIrritatedOneLinerIndex >= CharacterData.OnCharacterIgnoredTexts.Length)
                 {
-                    OnCharacterFinishedTalking.Invoke(true);
+                    OnCharacterFinishedTalking.Invoke(CharacterData, true);
                     Destroy(gameObject);
                     return;
                 }
@@ -72,7 +72,7 @@ public class Character : MonoBehaviour
             }
             else if (CurrentStoryLineIndex >= CharacterData.Dialogue.Length)
             {
-                OnCharacterFinishedTalking.Invoke(true);
+                OnCharacterFinishedTalking.Invoke(CharacterData, false);
                 Destroy(gameObject);
             }
         }
