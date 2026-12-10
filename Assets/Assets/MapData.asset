@@ -23,3 +23,5 @@ MonoBehaviour:
       Conditions:
       - pani jadzia sie wywalila
     DefaultSprite: {fileID: 1453230010641969251, guid: 1c4928c4f60ca074cae1fe5b1ac51d14, type: 3}
+  - ConditionalData: []
+    DefaultSprite: {fileID: -7070431899882351391, guid: ad34047a1177e2b4a93320a2f3d2651a, type: 3}

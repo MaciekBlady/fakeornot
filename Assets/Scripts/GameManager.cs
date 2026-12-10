@@ -237,6 +237,12 @@ public class GameManager : ASingleton<GameManager>
 
         MapData Info = MapData.Data[CurrentMap];
 
+        CurrentMap++;
+        if (CurrentMap >= MapData.Data.Length)
+        {
+            CurrentMap = 0;
+        }
+
         foreach (ConditionalImages Condition in Info.ConditionalData)
         {
             if (!CheckConditions(Condition.Conditions))
@@ -244,15 +250,8 @@ public class GameManager : ASingleton<GameManager>
                 continue;
             }
 
-            CurrentMap++;
-            if (CurrentMap >= MapData.Data.Length - 1)
-            {
-                CurrentMap = 0;
-            }
-            return Condition.Image;
+           return Condition.Image;
         }
-
-        CurrentMap = 0;
         return Info.DefaultSprite;
     }
 
