@@ -343,7 +343,8 @@ MonoBehaviour:
           na g\u0142ow\u0119 spad\u0142a!"
         SecondsToWait: 3
         CurrentTime: 0
-    OnPostAppearedEvents: []
+    OnPostAppearedEvents:
+    - PodrecznikiPrzezOkno
   - IsRetriggerable: 0
     Conditions: []
     PostTitle: "Kukiriniarze s\u0105 w\u015Br\xF3d nas, to szalone!"
