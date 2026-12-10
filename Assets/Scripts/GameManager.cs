@@ -283,6 +283,12 @@ public class GameManager : ASingleton<GameManager>
             }
         }
         int CharIndex = UnityEngine.Random.Range(0, ValidChars.Count);
+        NewVisitor(ValidChars[CharIndex]);
+    }
+
+    void NewVisitor(CharacterInfo Visitor)
+    {
+
     }
 
     void TogglePhoneShown(InputAction.CallbackContext context)
@@ -329,7 +335,7 @@ public class GameManager : ASingleton<GameManager>
         OnNewNotificationRequested.Invoke(Notification);
     }
 
-    void EndDialogue(CharacterInfo Character)
+    public void EndDialogue(CharacterInfo Character)
     {
         foreach (string Event in Character.OnEndDialogueEvents)
         {

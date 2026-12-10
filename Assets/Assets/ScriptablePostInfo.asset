@@ -204,3 +204,67 @@ MonoBehaviour:
         CurrentTime: 0
     OnPostAppearedEvents:
     - SzamboWybiloZaznaczoneFake
+  - IsRetriggerable: 0
+    Conditions: []
+    PostTitle: "Z\u0142amania i pot\u0142uczenia - w szkole jest niebezpiecznie!"
+    PostPhoto: {fileID: 0}
+    PostText: "Szkolna wo\u017Ana, Pani Basia trafi\u0142a do szpitala ze z\u0142aman\u0105
+      nog\u0105! Uwa\u017Cajcie na korytarzach!"
+    LikesPerSecond: 4
+    CommentsPerSecond: 6
+    SharesPerSecond: 5
+    CorrectTrueOrFalse: 1
+    OnTrueSelectedEvent:
+      EventToAdd: 
+      Consequences:
+      - CharacterName: Rodzice Ani
+        NotificationText: "W szkole jest niebezpiecznie, rz\u0105dam zado\u015B\u0107uczynienia..."
+        SecondsToWait: 4
+        CurrentTime: 0
+      - CharacterName: Rodzice Marka
+        NotificationText: Wypisujemy dziecko!
+        SecondsToWait: 6
+        CurrentTime: 0
+      - CharacterName: Rodzice Zosi
+        NotificationText: "\u017Begnamy, wasza szko\u0142a jest niebezpieczna!"
+        SecondsToWait: 8
+        CurrentTime: 0
+      - CharacterName: Rodzice Antka
+        NotificationText: "Rz\u0105dam rozmowy z dyrektorem!"
+        SecondsToWait: 10
+        CurrentTime: 0
+    OnFalseSelectedEvent:
+      EventToAdd: PaniBasiaSieWywalilaFake
+      Consequences:
+      - CharacterName: Pani Dyrektor
+        NotificationText: "Pani Basi co\u015B si\u0119 sta\u0142o? Przed chwil\u0105
+          z ni\u0105 rozmawia\u0142am?!"
+        SecondsToWait: 3
+        CurrentTime: 0
+    OnPostAppearedEvents:
+    - MokraPodloga
+  - IsRetriggerable: 0
+    Conditions:
+    - PaniBasiaSieWywalilaFake
+    PostTitle: "Pani wo\u017Ana ca\u0142a i zdrowa! W artykule wyja\u015Bniamy, co
+      tak naprawd\u0119 si\u0119 zdarzy\u0142o"
+    PostPhoto: {fileID: 0}
+    PostText: "Pani Basia jak co dzie\u0144 mopowa\u0142a pod\u0142og\u0119 (za co
+      redakcja jak i ca\u0142a spo\u0142eczno\u015B\u0107 pozostaj\u0105 niezmiernie
+      wdzi\u0119czne), kiedy zadzwoni\u0142 telefon - odebra\u0142a, a wtedy\u2026"
+    LikesPerSecond: 4
+    CommentsPerSecond: 6
+    SharesPerSecond: 5
+    CorrectTrueOrFalse: 0
+    OnTrueSelectedEvent:
+      EventToAdd: 
+      Consequences: []
+    OnFalseSelectedEvent:
+      EventToAdd: 
+      Consequences:
+      - CharacterName: Pani Dyrektor
+        NotificationText: "naprawd\u0119 co\u015B jej si\u0119 sta\u0142o?!"
+        SecondsToWait: 2
+        CurrentTime: 0
+    OnPostAppearedEvents:
+    - PaniBasiaStawiaZnak

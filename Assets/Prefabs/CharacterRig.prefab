@@ -71,6 +71,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   DialogueSpawner: {fileID: 6868568759896704771}
   DialogueBoxPrefab: {fileID: 7946291158972086968, guid: 32ee51d1c0f2123459779155a3d3dca3, type: 3}
+  IrritatedOneLiners: []
+  StoryLines: []
+  SpriteObject: {fileID: 4262440781889076277}
+  CharacterData:
+    VisitorID: 0
+    IsRetriggerable: 0
+    Conditions: []
+    CharacterName: 
+    CharacterSprite: {fileID: 0}
+    Dialogue: []
+    OnEndDialogueEvents: []
 --- !u!1 &4262440781889076277
 GameObject:
   m_ObjectHideFlags: 0
