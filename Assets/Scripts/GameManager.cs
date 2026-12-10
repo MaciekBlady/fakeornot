@@ -52,6 +52,9 @@ public class GameManager : ASingleton<GameManager>
 
     private float EvaluationMeter = 0.0f;
 
+    public int FalseCount = 0;
+    public int TrueCount = 0;
+
 
     InputSystem_Actions m_InputActions = null;
 
@@ -63,7 +66,7 @@ public class GameManager : ASingleton<GameManager>
 
     public bool IsCharacterIrritated = false;
     public bool IsCharacterTalking = false;
-    public bool IsCharacterWalkOut = false;
+    //public bool IsCharacterWalkOut = false;
 
     private PostInfo CurrentPost;
 
@@ -78,7 +81,7 @@ public class GameManager : ASingleton<GameManager>
     private HashSet<PostInfo> AlreadyShownPosts = new HashSet<PostInfo>();
 
 
-    public float timeTillDayEnd = 100;
+    public float timeTillDayEnd;
      
 
 
@@ -133,7 +136,8 @@ public class GameManager : ASingleton<GameManager>
             if(timeTillDayEnd<0)
             {
                 Debug.Log("KONIEC CZASU"); 
-                Instantiate(endScreen, new Vector3(0,0,0), Quaternion.identity);               
+                EndScreen endScreenInstance = Instantiate(endScreen, new Vector3(0,0,0), Quaternion.identity).GetComponent<EndScreen>();
+                endScreenInstance.SetParameters(TrueCount, FalseCount, true);
             }
         }
     }
@@ -215,11 +219,13 @@ public class GameManager : ASingleton<GameManager>
 
         if (TrueOrFalse == CurrentPost.CorrectTrueOrFalse)
         {
-            UpdateMeter(m_EvaluationMeterFailurePenalty);
+            UpdateMeter(m_EvaluationMeterSuccessBonus);
+            TrueCount++;
         }
         else
         {
-            UpdateMeter(m_EvaluationMeterSuccessBonus);
+            UpdateMeter(m_EvaluationMeterFailurePenalty);
+            FalseCount++;
         }
 
 
@@ -248,6 +254,8 @@ public class GameManager : ASingleton<GameManager>
         if (EvaluationMeter >= m_EvaluationMeterLimit)
         {
             Debug.LogError("GAME OVER!!!!!");
+            EndScreen endScreenInstance = Instantiate(endScreen, new Vector3(0, 0, 0), Quaternion.identity).GetComponent<EndScreen>();
+            endScreenInstance.SetParameters(TrueCount, FalseCount, false);
         }
     }
 
@@ -307,6 +315,7 @@ public class GameManager : ASingleton<GameManager>
 
     void NewVisitor(CharacterInfo Visitor)
     {
+        //IsCharacterWalkOut = false;
         GameObject CharacterObject = Instantiate(CharacterRig, new Vector3(0, 0, 0), Quaternion.identity);
         Character CharComp = CharacterObject.GetComponent<Character>();
         if (CharComp != null)
@@ -316,11 +325,19 @@ public class GameManager : ASingleton<GameManager>
         }
     }
 
-    void OnCharacterFinishedTalking(bool Finished)
+    void OnCharacterFinishedTalking(CharacterInfo Char, bool WasIgnored)
     {
-        if (Finished)
+        StartVisitorTimer();
+        //IsCharacterWalkOut = true;
+
+        foreach (NotificationConsequence Notification in Char.OnCharacterIgnoredConsequences)
         {
-            StartVisitorTimer();
+            EnqueueNotification(Notification);
+        }
+
+        foreach (string Event in Char.OnEndDialogueEvents)
+        {
+            AddEvent(Event);
         }
     }
 
@@ -368,16 +385,7 @@ public class GameManager : ASingleton<GameManager>
         OnNewNotificationRequested.Invoke(Notification);
     }
 
-    public void EndDialogue(CharacterInfo Character)
-    {
-        foreach (string Event in Character.OnEndDialogueEvents)
-        {
-            AddEvent(Event);
-        }
-
-        StartVisitorTimer();
-    }
-
+    
 }
 
 

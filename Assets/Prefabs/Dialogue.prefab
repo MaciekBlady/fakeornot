@@ -150,6 +150,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5226111b755da1c499bd363b2f8cca4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LittleMotion
+  Strength: 1
 --- !u!1 &4726886413642675935
 GameObject:
   m_ObjectHideFlags: 0
@@ -185,8 +186,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -2.51}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -0.00004824541}
-  m_SizeDelta: {x: 280, y: 40}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 328.806, y: 72.694}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7148248591728935119
 CanvasRenderer:
@@ -238,6 +239,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5226111b755da1c499bd363b2f8cca4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LittleMotion
+  Strength: 1
 --- !u!1 &5908707646491587653
 GameObject:
   m_ObjectHideFlags: 0
@@ -326,6 +328,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5226111b755da1c499bd363b2f8cca4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  Strength: 1
 --- !u!1 &7946291158972086968
 GameObject:
   m_ObjectHideFlags: 0
@@ -413,7 +416,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 1
+  m_PresetInfoIsWorld: 0
 --- !u!114 &8969085356287350569
 MonoBehaviour:
   m_ObjectHideFlags: 0

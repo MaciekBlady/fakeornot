@@ -54,6 +54,8 @@ MonoBehaviour:
   m_EvaluationMeterFailurePenalty: 20
   m_EvaluationMeterSuccessBonus: -5
   m_EvaluationMeterLimit: 100
+  endScreen: {fileID: 7983593121075297283, guid: b150afe1722e3fc46b241b88fbf19298, type: 3}
   IsCharacterIrritated: 0
   IsCharacterTalking: 0
   IsCharacterWalkOut: 0
+  timeTillDayEnd: 0

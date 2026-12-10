@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using System;
+using System.Collections;
 
 public class Character : MonoBehaviour
 {
@@ -14,12 +15,14 @@ public class Character : MonoBehaviour
     private int CurrentIrritatedOneLinerIndex = 0;
     private int CurrentStoryLineIndex = 0;
 
-    public Action<bool> OnCharacterFinishedTalking;
+    public Action<CharacterInfo, bool> OnCharacterFinishedTalking;
 
     public CharacterInfo CharacterData;
     public CharacterTemplate Template;
 
     private AudioSource m_AudioSource;
+
+    private bool m_IsCharacterWalkOut = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -39,7 +42,7 @@ public class Character : MonoBehaviour
     {
         m_Animator.SetBool("Irritated", GameManager.Instance.IsCharacterIrritated);
         m_Animator.SetBool("Talking", GameManager.Instance.IsCharacterTalking);
-        m_Animator.SetBool("WalkOut", GameManager.Instance.IsCharacterWalkOut);
+        m_Animator.SetBool("WalkOut", m_IsCharacterWalkOut);
 
         if (SayCooldown <= 0.0f)
         {
@@ -47,8 +50,7 @@ public class Character : MonoBehaviour
             {
                 if (CurrentIrritatedOneLinerIndex >= CharacterData.OnCharacterIgnoredTexts.Length)
                 {
-                    OnCharacterFinishedTalking.Invoke(true);
-                    Destroy(gameObject);
+                    TriggerCharacterWalkout();
                     return;
                 }
 
@@ -72,8 +74,8 @@ public class Character : MonoBehaviour
             }
             else if (CurrentStoryLineIndex >= CharacterData.Dialogue.Length)
             {
-                OnCharacterFinishedTalking.Invoke(true);
-                Destroy(gameObject);
+                TriggerCharacterWalkout();
+                //OnCharacterFinishedTalking.Invoke(CharacterData, false);
             }
         }
         
@@ -91,14 +93,33 @@ public class Character : MonoBehaviour
             DialogueBox.GetComponentInChildren<DialogueBox>()?.SetText(text);
             SayCooldown = 3.0f;
 
-            if (isIrritated && Template.Yells.Count > 0)
+            if (isIrritated && CharacterData.VoiceTemplate.Yells.Count > 0)
             {
-                m_AudioSource.PlayOneShot(Template.Yells[UnityEngine.Random.Range(0, Template.Yells.Count)]);
+                m_AudioSource.PlayOneShot(CharacterData.VoiceTemplate.Yells[UnityEngine.Random.Range(0, CharacterData.VoiceTemplate.Yells.Count)]);
             }
-            else if (!isIrritated && Template.Gibberish.Count > 0)
+            else if (!isIrritated && CharacterData.VoiceTemplate.Gibberish.Count > 0)
             {
-                m_AudioSource.PlayOneShot(Template.Gibberish[UnityEngine.Random.Range(0, Template.Gibberish.Count)]);
+                m_AudioSource.PlayOneShot(CharacterData.VoiceTemplate.Gibberish[UnityEngine.Random.Range(0, CharacterData.VoiceTemplate.Gibberish.Count)]);
             }
         }
+    }
+
+    private void TriggerCharacterWalkout()
+    {
+        if (m_IsCharacterWalkOut)
+        {
+            return;
+        }
+
+        m_IsCharacterWalkOut = true;
+        StartCoroutine(DelayedDestroy());
+    }
+
+    IEnumerator DelayedDestroy()
+    {
+        yield return new WaitForSeconds(2.0f);
+
+        OnCharacterFinishedTalking.Invoke(CharacterData, false);
+        Destroy(gameObject);
     }
 }
