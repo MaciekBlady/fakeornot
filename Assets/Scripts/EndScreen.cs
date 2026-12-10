@@ -22,7 +22,7 @@ public class EndScreen : MonoBehaviour
     {
         TrueCountText.text = TrueCount.ToString();
         FalseCountText.text = FalseCount.ToString();
-        GameOverText.text = Won ? "You Won!" : "You Lost!";
+        GameOverText.text = Won ? "Wygrana" : "Przegrana";
     }
 
     // Update is called once per frame
