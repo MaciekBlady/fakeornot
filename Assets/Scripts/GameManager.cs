@@ -45,14 +45,17 @@ public class GameManager : ASingleton<GameManager>
     private bool m_PhoneShown = false;
 
     public Action<bool> OnTogglePhoneRequested;
-
     public Action<float, float> OnMeterUpdated;
+    public Action<NotificationConsequence> OnNewNotificationRequested;
 
-    private PostInfo CurrentPost;
     private float VisitorTimer = 0;
     private float SecondsToWait;
     private List<int> AlreadyVisitedIDs = new List<int>();
     private int CurrentMap = 0;
+
+    private float NotificationTimer;
+    private List<NotificationConsequence> NotificationQueue = new List <NotificationConsequence>();
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -86,6 +89,20 @@ public class GameManager : ASingleton<GameManager>
             }
         }
 
+        for (int Index = 0; Index < NotificationQueue.Count; Index++)
+        {
+            NotificationConsequence Notification = NotificationQueue[Index];
+            if (Notification.CurrentTime < Notification.SecondsToWait)
+            {
+                Notification.CurrentTime += Time.deltaTime;
+            }
+            else
+            {
+                AddNotification(Notification);
+                NotificationQueue.Remove(Notification);
+            }
+        }
+
         UpdateMeter(m_EvaluationMeterTickValue);
     }
 
@@ -108,7 +125,7 @@ public class GameManager : ASingleton<GameManager>
             {
                 if (!Info.IsRetriggerable)
                 {
-                    if (Events.Contains(Info.OnFalseSelectedEvent) || Events.Contains(Info.OnTrueSelectedEvent))
+                    if (Events.Contains(Info.OnFalseSelectedEvent.EventToAdd) || Events.Contains(Info.OnTrueSelectedEvent.EventToAdd))
                     {
                         continue;
                     }
@@ -127,12 +144,12 @@ public class GameManager : ASingleton<GameManager>
         switch (TrueOrFalse)
         {
             case TrueOrFalseValue.True:
-                AddEvent(CurrentPost.OnTrueSelectedEvent);
+                AddEvent(CurrentPost.OnTrueSelectedEvent.EventToAdd);
 
                 break;
 
             case TrueOrFalseValue.False:
-                AddEvent(CurrentPost.OnFalseSelectedEvent);
+                AddEvent(CurrentPost.OnFalseSelectedEvent.EventToAdd);
 
                 break;
         }
@@ -253,6 +270,11 @@ public class GameManager : ASingleton<GameManager>
            return Condition.Image;
         }
         return Info.DefaultSprite;
+    }
+
+    void AddNotification(NotificationConsequence Notification)
+    {
+        OnNewNotificationRequested.Invoke(Notification);
     }
 
 }

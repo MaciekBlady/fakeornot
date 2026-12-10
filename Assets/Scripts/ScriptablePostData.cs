@@ -21,12 +21,28 @@ public struct PostInfo
     public int CommentsPerSecond;
     public int SharesPerSecond;
     public TrueOrFalseValue CorrectTrueOrFalse;
-    public string OnTrueSelectedEvent;
-    public string OnFalseSelectedEvent;
+    public PostSelectEvent OnTrueSelectedEvent;
+    public PostSelectEvent OnFalseSelectedEvent;
 }
 
 public enum TrueOrFalseValue
 {
     True,
     False
+}
+
+[System.Serializable]
+public struct PostSelectEvent
+{
+    public string EventToAdd;
+    public NotificationConsequence[] Consequences;
+}
+
+[System.Serializable]
+public struct NotificationConsequence
+{
+    public string CharacterName;
+    public string NotificationText;
+    public float SecondsToWait;
+    public float CurrentTime;
 }
