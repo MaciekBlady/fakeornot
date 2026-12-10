@@ -17,6 +17,7 @@ public struct CharacterInfo
     public Sprite CharacterSprite;
     public string[] Dialogue;
     public string[] OnCharacterIgnoredTexts;
+    public NotificationConsequence[] OnCharacterIgnoredConsequences;
     public string[] OnEndDialogueEvents;
     public CharacterTemplate VoiceTemplate;
 }

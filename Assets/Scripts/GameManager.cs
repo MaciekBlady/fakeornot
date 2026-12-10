@@ -307,6 +307,7 @@ public class GameManager : ASingleton<GameManager>
 
     void NewVisitor(CharacterInfo Visitor)
     {
+        IsCharacterWalkOut = false;
         GameObject CharacterObject = Instantiate(CharacterRig, new Vector3(0, 0, 0), Quaternion.identity);
         Character CharComp = CharacterObject.GetComponent<Character>();
         if (CharComp != null)
@@ -316,14 +317,20 @@ public class GameManager : ASingleton<GameManager>
         }
     }
 
-    void OnCharacterFinishedTalking(bool Finished)
+    void OnCharacterFinishedTalking(CharacterInfo Char, bool WasIgnored)
     {
-        if (Finished)
+        StartVisitorTimer();
+        IsCharacterWalkOut = true;
+
+        foreach (NotificationConsequence Notification in Char.OnCharacterIgnoredConsequences)
         {
-            StartVisitorTimer();
+            EnqueueNotification(Notification);
         }
 
-        IsCharacterWalkOut = true;
+        foreach (string Event in Char.OnEndDialogueEvents)
+        {
+            AddEvent(Event);
+        }
     }
 
     void TogglePhoneShown(InputAction.CallbackContext context)
@@ -370,16 +377,7 @@ public class GameManager : ASingleton<GameManager>
         OnNewNotificationRequested.Invoke(Notification);
     }
 
-    public void EndDialogue(CharacterInfo Character)
-    {
-        foreach (string Event in Character.OnEndDialogueEvents)
-        {
-            AddEvent(Event);
-        }
-
-        StartVisitorTimer();
-    }
-
+    
 }
 
 
