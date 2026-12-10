@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ScriptablePostInfo
   m_EditorClassIdentifier: Assembly-CSharp::ScriptablePostData
   Data:
-  - IsRetriggerable: 0
+  - IsRetriggerable: 1
     Conditions: []
     PostTitle: "Geniusze pij\u0105 zielon\u0105 herbat\u0119! Badania udowodni\u0142y
       \u017Ce\u2026"
@@ -27,7 +27,15 @@ MonoBehaviour:
     CorrectTrueOrFalse: 1
     OnTrueSelectedEvent:
       EventToAdd: 
-      Consequences: []
+      Consequences:
+      - CharacterName: 'Test character '
+        NotificationText: Ja nie pije
+        SecondsToWait: 2
+        CurrentTime: 0
     OnFalseSelectedEvent:
       EventToAdd: 
-      Consequences: []
+      Consequences:
+      - CharacterName: Test character 2
+        NotificationText: Ja pije
+        SecondsToWait: 1
+        CurrentTime: 0

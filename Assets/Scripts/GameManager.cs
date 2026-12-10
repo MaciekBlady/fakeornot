@@ -7,6 +7,13 @@ using UnityEngine.InputSystem;
 
 public class GameManager : ASingleton<GameManager>
 {
+    struct PendingNotification
+    {
+        public float RequestedTimestamp;
+
+        public NotificationConsequence Data;
+    }
+
     [SerializeField]
     private ScriptablePostData PostData;
 
@@ -60,7 +67,7 @@ public class GameManager : ASingleton<GameManager>
     private int CurrentMap = 0;
 
     private float NotificationTimer;
-    private List<NotificationConsequence> NotificationQueue = new List <NotificationConsequence>();
+    private List<PendingNotification> NotificationQueue = new List <PendingNotification>();
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -97,14 +104,10 @@ public class GameManager : ASingleton<GameManager>
 
         for (int Index = 0; Index < NotificationQueue.Count; Index++)
         {
-            NotificationConsequence Notification = NotificationQueue[Index];
-            if (Notification.CurrentTime < Notification.SecondsToWait)
+            PendingNotification Notification = NotificationQueue[Index];
+            if (Time.time - Notification.RequestedTimestamp > Notification.Data.SecondsToWait)
             {
-                Notification.CurrentTime += Time.deltaTime;
-            }
-            else
-            {
-                AddNotification(Notification);
+                AddNotification(Notification.Data);
                 NotificationQueue.Remove(Notification);
             }
         }
@@ -156,16 +159,18 @@ public class GameManager : ASingleton<GameManager>
                 AddEvent(CurrentPost.OnTrueSelectedEvent.EventToAdd);
                 foreach (NotificationConsequence Notification in CurrentPost.OnTrueSelectedEvent.Consequences)
                 {
-                    NotificationQueue.Add(Notification);
+                    EnqueueNotification(Notification);
                 }
 
                 break;
 
             case TrueOrFalseValue.False:
                 AddEvent(CurrentPost.OnFalseSelectedEvent.EventToAdd);
+
+
                 foreach (NotificationConsequence Notification in CurrentPost.OnFalseSelectedEvent.Consequences)
                 {
-                    NotificationQueue.Add(Notification);
+                    EnqueueNotification(Notification);
                 }
 
                 break;
@@ -183,6 +188,15 @@ public class GameManager : ASingleton<GameManager>
 
 
         Instantiate(NewsFeed, new Vector3(0, 0, 0), NewsFeedParent.rotation, NewsFeedParent);
+    }
+
+    private void EnqueueNotification(NotificationConsequence Data)
+    {
+        PendingNotification notification = new PendingNotification();
+        notification.Data = Data;
+        notification.RequestedTimestamp = Time.time;
+
+        NotificationQueue.Add(notification);
     }
 
     private void UpdateMeter(float delta)
