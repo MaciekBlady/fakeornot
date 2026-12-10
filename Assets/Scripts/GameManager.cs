@@ -7,6 +7,13 @@ using UnityEngine.InputSystem;
 
 public class GameManager : ASingleton<GameManager>
 {
+    struct PendingNotification
+    {
+        public float RequestedTimestamp;
+
+        public NotificationConsequence Data;
+    }
+
     [SerializeField]
     private ScriptablePostData PostData;
 
@@ -24,6 +31,9 @@ public class GameManager : ASingleton<GameManager>
 
     [SerializeField]
     private GameObject NewsFeed;
+
+    [SerializeField]
+    private GameObject CharacterRig;
 
     [SerializeField]
     private float m_EvaluationMeterTickValue = 0.04f;
@@ -60,8 +70,9 @@ public class GameManager : ASingleton<GameManager>
     private int CurrentMap = 0;
 
     private float NotificationTimer;
-    private List<NotificationConsequence> NotificationQueue = new List <NotificationConsequence>();
+    private List<PendingNotification> NotificationQueue = new List <PendingNotification>();
 
+    private HashSet<PostInfo> AlreadyShownPosts = new HashSet<PostInfo>();
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -97,14 +108,10 @@ public class GameManager : ASingleton<GameManager>
 
         for (int Index = 0; Index < NotificationQueue.Count; Index++)
         {
-            NotificationConsequence Notification = NotificationQueue[Index];
-            if (Notification.CurrentTime < Notification.SecondsToWait)
+            PendingNotification Notification = NotificationQueue[Index];
+            if (Time.time - Notification.RequestedTimestamp > Notification.Data.SecondsToWait)
             {
-                Notification.CurrentTime += Time.deltaTime;
-            }
-            else
-            {
-                AddNotification(Notification);
+                AddNotification(Notification.Data);
                 NotificationQueue.Remove(Notification);
             }
         }
@@ -131,47 +138,62 @@ public class GameManager : ASingleton<GameManager>
             {
                 if (!Info.IsRetriggerable)
                 {
-                    if (Events.Contains(Info.OnFalseSelectedEvent.EventToAdd) || Events.Contains(Info.OnTrueSelectedEvent.EventToAdd))
+                    if (AlreadyShownPosts.Contains(Info))
                     {
                         continue;
                     }
                 }
-
                 ValidPosts.Add(Info);
             }
         }
         int PostIndex = UnityEngine.Random.Range(0, ValidPosts.Count);
         if (PostIndex >= 0 && PostIndex < ValidPosts.Count)
         {
+            CallPostAppearedEvents(ValidPosts[PostIndex]);
             return ValidPosts[PostIndex];
         }
         return new PostInfo();
     }
 
+    void CallPostAppearedEvents(PostInfo CurrentPost)
+    {
+        foreach (string Event in CurrentPost.OnPostAppearedEvents)
+        {
+            AddEvent(Event);
+        }
+    }
+
     public void OnPostJudged(TrueOrFalseValue TrueOrFalse, Transform NewsFeedParent, PostInfo CurrentPost)
     {
+        AlreadyShownPosts.Add(CurrentPost);
         switch (TrueOrFalse)
         {
             case TrueOrFalseValue.True:
                 AddEvent(CurrentPost.OnTrueSelectedEvent.EventToAdd);
                 foreach (NotificationConsequence Notification in CurrentPost.OnTrueSelectedEvent.Consequences)
                 {
-                    NotificationQueue.Add(Notification);
+                    EnqueueNotification(Notification);
                 }
 
                 break;
 
             case TrueOrFalseValue.False:
                 AddEvent(CurrentPost.OnFalseSelectedEvent.EventToAdd);
+
+
                 foreach (NotificationConsequence Notification in CurrentPost.OnFalseSelectedEvent.Consequences)
                 {
-                    NotificationQueue.Add(Notification);
+                    EnqueueNotification(Notification);
                 }
 
                 break;
         }
 
-        
+        foreach (string Event in CurrentPost.OnPostAppearedEvents)
+        {
+            RemoveEvent(Event);
+        }
+
         if (TrueOrFalse == CurrentPost.CorrectTrueOrFalse)
         {
             UpdateMeter(m_EvaluationMeterFailurePenalty);
@@ -183,6 +205,15 @@ public class GameManager : ASingleton<GameManager>
 
 
         Instantiate(NewsFeed, new Vector3(0, 0, 0), NewsFeedParent.rotation, NewsFeedParent);
+    }
+
+    private void EnqueueNotification(NotificationConsequence Data)
+    {
+        PendingNotification notification = new PendingNotification();
+        notification.Data = Data;
+        notification.RequestedTimestamp = Time.time;
+
+        NotificationQueue.Add(notification);
     }
 
     private void UpdateMeter(float delta)
@@ -203,6 +234,10 @@ public class GameManager : ASingleton<GameManager>
 
     void AddEvent(string Event)
     {
+        if (Event == string.Empty)
+        {
+            return;
+        }
         Events.Add(Event);
     }
     
@@ -300,6 +335,8 @@ public class GameManager : ASingleton<GameManager>
         {
             AddEvent(Event);
         }
+
+        StartVisitorTimer();
     }
 
 }

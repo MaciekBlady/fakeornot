@@ -26,8 +26,115 @@ MonoBehaviour:
     SharesPerSecond: 0
     CorrectTrueOrFalse: 1
     OnTrueSelectedEvent:
-      EventToAdd: 
+      EventToAdd: GeniuszePijaZielonaHerbate
       Consequences: []
     OnFalseSelectedEvent:
       EventToAdd: 
       Consequences: []
+    OnPostAppearedEvents: []
+  - IsRetriggerable: 0
+    Conditions: []
+    PostTitle: "Tajne obrady nauczycieli!!! Wiemy co nauczyciele my\u015Bl\u0105
+      o Tobie!!! "
+    PostPhoto: {fileID: 0}
+    PostText: "Wyciek\u0142o nagranie z tajnych obrad nauczycieli - wiemy, \u017Ce
+      omawiali sprawy uczni\xF3w!"
+    LikesPerSecond: 0
+    CommentsPerSecond: 0
+    SharesPerSecond: 0
+    CorrectTrueOrFalse: 1
+    OnTrueSelectedEvent:
+      EventToAdd: NauczycieleMajaOpinieOUczniach
+      Consequences: []
+    OnFalseSelectedEvent:
+      EventToAdd: 
+      Consequences: []
+    OnPostAppearedEvents: []
+  - IsRetriggerable: 0
+    Conditions:
+    - NauczycieleMajaOpinieOUczniach
+    PostTitle: "Ofiar\u0105 pom\xF3wie\u0144 nauczycieli pad\u0142a Kasia!"
+    PostPhoto: {fileID: 0}
+    PostText: "Wyciek\u0142o nagranie z tajnych obrad nauczycieli - wiemy, \u017Ce
+      omawiali sprawy uczni\xF3w!"
+    LikesPerSecond: 0
+    CommentsPerSecond: 0
+    SharesPerSecond: 0
+    CorrectTrueOrFalse: 1
+    OnTrueSelectedEvent:
+      EventToAdd: 
+      Consequences:
+      - CharacterName: Rodzice Kasi
+        NotificationText: "Nieodebrane po\u0142\u0105czenie"
+        SecondsToWait: 25
+        CurrentTime: 0
+      - CharacterName: Rodzice Kasi
+        NotificationText: "Nieodebrane po\u0142\u0105czenie"
+        SecondsToWait: 30
+        CurrentTime: 0
+      - CharacterName: Rodzice Kasi
+        NotificationText: "Nieodebrane po\u0142\u0105czenie"
+        SecondsToWait: 35
+        CurrentTime: 0
+    OnFalseSelectedEvent:
+      EventToAdd: 
+      Consequences:
+      - CharacterName: Pani Dyrektor
+        NotificationText: "Dzi\u0119kuj\u0119 za rozwi\u0105zanie tej sprawy. Dbasz
+          o dobr\u0105 renom\u0119 tej szko\u0142y."
+        SecondsToWait: 15
+        CurrentTime: 0
+    OnPostAppearedEvents: []
+  - IsRetriggerable: 0
+    Conditions: []
+    PostTitle: "Ofiar\u0105 pom\xF3wie\u0144 nauczycieli pad\u0142a Kasia!"
+    PostPhoto: {fileID: 0}
+    PostText: "Wyciek\u0142o nagranie z tajnych obrad nauczycieli - wiemy, \u017Ce
+      omawiali sprawy uczni\xF3w!"
+    LikesPerSecond: 0
+    CommentsPerSecond: 0
+    SharesPerSecond: 0
+    CorrectTrueOrFalse: 1
+    OnTrueSelectedEvent:
+      EventToAdd: 
+      Consequences:
+      - CharacterName: Pani Dyrektor
+        NotificationText: "Hm\u2026 skoro zmieniamy patrona, zmie\u0144my te\u017C
+          logo"
+        SecondsToWait: 20
+        CurrentTime: 0
+    OnFalseSelectedEvent:
+      EventToAdd: 
+      Consequences: []
+    OnPostAppearedEvents: []
+  - IsRetriggerable: 0
+    Conditions:
+    - KlikusBambikusWillCome
+    PostTitle: "Kliku\u015BBambiku\u015B obwieszcza: \u201Codwiedz\u0119 t\u0119
+      szko\u0142\u0119!\u201D"
+    PostPhoto: {fileID: 0}
+    PostText: "Z dum\u0105 informujemy, \u017Ce ju\u017C w przysz\u0142y poniedzia\u0142ek
+      b\u0119dziemy go\u015Bci\u0107 w naszych murach znanego streamera!"
+    LikesPerSecond: 2
+    CommentsPerSecond: 0
+    SharesPerSecond: 1
+    CorrectTrueOrFalse: 1
+    OnTrueSelectedEvent:
+      EventToAdd: 
+      Consequences:
+      - CharacterName: Pani Dyrektor
+        NotificationText: "Wszystko by\u0142o gotowe, uczniowie ozdobili szko\u0142\u0119,
+          przygotowali komitet powitalny, i wiesz co? Ten cz\u0142owiek nie istnieje,
+          to by\u0142 fake!!!"
+        SecondsToWait: 10
+        CurrentTime: 0
+    OnFalseSelectedEvent:
+      EventToAdd: 
+      Consequences:
+      - CharacterName: Pani Dyrektor
+        NotificationText: "Dobrze \u017Ce odkry\u0142e\u015B, \u017Ce to animacja
+          AI - gdyby nie ty nasz wizerunek mocno ucierpia\u0142!"
+        SecondsToWait: 10
+        CurrentTime: 0
+    OnPostAppearedEvents:
+    - KlikusBambikusArrives

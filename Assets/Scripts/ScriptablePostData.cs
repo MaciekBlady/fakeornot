@@ -23,6 +23,7 @@ public struct PostInfo
     public TrueOrFalseValue CorrectTrueOrFalse;
     public PostSelectEvent OnTrueSelectedEvent;
     public PostSelectEvent OnFalseSelectedEvent;
+    public string[] OnPostAppearedEvents;
 }
 
 public enum TrueOrFalseValue

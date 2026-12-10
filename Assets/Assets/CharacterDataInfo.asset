@@ -12,4 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6052e55654d163849bbdc4777957a56c, type: 3}
   m_Name: CharacterDataInfo
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
-  Data: []
+  Data:
+  - VisitorID: 0
+    IsRetriggerable: 0
+    Conditions:
+    - GeniuszePijaZielonaHerbate
+    CharacterName: Pani Janina
+    CharacterSprite: {fileID: 0}
+    Dialogue:
+    - "Zrobi\u0142am zapasy herbaty, teraz wszyscy j\u0105 kupuj\u0105!"
+    - "Dyrektorka postanowi\u0142a, \u017Ce od jutra b\u0119dziemy j\u0105 serwowa\u0107
+      na sto\u0142\xF3wce"
+    OnEndDialogueEvents: []
