@@ -12,10 +12,16 @@ public class Character : MonoBehaviour
     private int CurrentIrritatedOneLinerIndex = 0;
     private int CurrentStoryLineIndex = 0;
 
+    private AudioSource m_AudioTalking;
+    [SerializeField] private AudioClip TalkingSound;
+    private float m_TalkingSoundPitchBase = 1.0f;
+    private float m_TalkingSoundPitchSpread = 0.1f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         m_Animator = gameObject.GetComponent<Animator>();
+        m_AudioTalking = gameObject.GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -33,6 +39,7 @@ public class Character : MonoBehaviour
                 CurrentIrritatedOneLinerIndex = CurrentIrritatedOneLinerIndex % IrritatedOneLiners.Count;
 
                 // say line
+                m_TalkingSoundPitchBase = 1.2f;
                 Say(IrritatedOneLiners[CurrentIrritatedOneLinerIndex]);
 
                 // increment line index
@@ -41,6 +48,7 @@ public class Character : MonoBehaviour
             else if (CurrentStoryLineIndex < StoryLines.Count)
             {
                 // say line
+                m_TalkingSoundPitchBase = 1.0f;
                 Say(StoryLines[CurrentStoryLineIndex]);
 
                 // increment line index
@@ -60,6 +68,7 @@ public class Character : MonoBehaviour
         {
             GameObject DialogueBox = Instantiate(DialogueBoxPrefab, DialogueSpawner.transform.position, Quaternion.identity);
             DialogueBox.GetComponentInChildren<DialogueBox>()?.SetText(text);
+            m_AudioTalking.PlayOneShot(TalkingSound, Random.Range(1.0f - m_TalkingSoundPitchSpread, 1.0f + m_TalkingSoundPitchSpread));
             SayCooldown = 3.0f;
         }
     }
