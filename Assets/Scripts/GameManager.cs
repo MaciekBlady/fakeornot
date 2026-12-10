@@ -47,6 +47,9 @@ public class GameManager : ASingleton<GameManager>
     [SerializeField]
     private float m_EvaluationMeterLimit = 100.0f;
 
+    [SerializeField]
+    private GameObject endScreen;
+
     private float EvaluationMeter = 0.0f;
 
 
@@ -73,6 +76,11 @@ public class GameManager : ASingleton<GameManager>
     private List<PendingNotification> NotificationQueue = new List <PendingNotification>();
 
     private HashSet<PostInfo> AlreadyShownPosts = new HashSet<PostInfo>();
+
+
+    public float timeTillDayEnd = 100;
+     
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -117,6 +125,17 @@ public class GameManager : ASingleton<GameManager>
         }
 
         UpdateMeter(m_EvaluationMeterTickValue);
+
+        if(timeTillDayEnd > 0)
+        {
+            timeTillDayEnd -= Time.deltaTime;
+            Debug.Log(timeTillDayEnd);
+            if(timeTillDayEnd<0)
+            {
+                Debug.Log("KONIEC CZASU"); 
+                Instantiate(endScreen, new Vector3(0,0,0), Quaternion.identity);               
+            }
+        }
     }
 
     void OnDisable()
