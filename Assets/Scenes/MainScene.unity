@@ -808,6 +808,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5177601246256672631, guid: 6cbce9e7575a70d439728cc0885a9402, type: 3}
+      propertyPath: endScreen
+      value: 
+      objectReference: {fileID: 7983593121075297283, guid: b150afe1722e3fc46b241b88fbf19298, type: 3}
+    - target: {fileID: 5177601246256672631, guid: 6cbce9e7575a70d439728cc0885a9402, type: 3}
+      propertyPath: timeTillDayEnd
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5177601246256672631, guid: 6cbce9e7575a70d439728cc0885a9402, type: 3}
+      propertyPath: m_EvaluationMeterTickValue
+      value: 0.004
+      objectReference: {fileID: 0}
+    - target: {fileID: 5177601246256672631, guid: 6cbce9e7575a70d439728cc0885a9402, type: 3}
+      propertyPath: m_EvaluationMeterSuccessBonus
+      value: -10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5177601246256672631, guid: 6cbce9e7575a70d439728cc0885a9402, type: 3}
+      propertyPath: m_EvaluationMeterFailurePenalty
+      value: 10
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
