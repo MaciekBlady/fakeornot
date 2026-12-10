@@ -91,13 +91,13 @@ public class Character : MonoBehaviour
             DialogueBox.GetComponentInChildren<DialogueBox>()?.SetText(text);
             SayCooldown = 3.0f;
 
-            if (isIrritated && Template.Yells.Count > 0)
+            if (isIrritated && CharacterData.VoiceTemplate.Yells.Count > 0)
             {
-                m_AudioSource.PlayOneShot(Template.Yells[UnityEngine.Random.Range(0, Template.Yells.Count)]);
+                m_AudioSource.PlayOneShot(CharacterData.VoiceTemplate.Yells[UnityEngine.Random.Range(0, CharacterData.VoiceTemplate.Yells.Count)]);
             }
-            else if (!isIrritated && Template.Gibberish.Count > 0)
+            else if (!isIrritated && CharacterData.VoiceTemplate.Gibberish.Count > 0)
             {
-                m_AudioSource.PlayOneShot(Template.Gibberish[UnityEngine.Random.Range(0, Template.Gibberish.Count)]);
+                m_AudioSource.PlayOneShot(CharacterData.VoiceTemplate.Gibberish[UnityEngine.Random.Range(0, CharacterData.VoiceTemplate.Gibberish.Count)]);
             }
         }
     }
