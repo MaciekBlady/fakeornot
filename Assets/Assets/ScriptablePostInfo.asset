@@ -13,26 +13,21 @@ MonoBehaviour:
   m_Name: ScriptablePostInfo
   m_EditorClassIdentifier: Assembly-CSharp::ScriptablePostData
   Data:
-  - IsRetriggerable: 1
-    Conditions:
-    - pani jadzia sie wywalila
-    PostTitle: School is on fire<11!!!
-    PostPhoto: {fileID: -9120354626654735194, guid: 9f2705b4b247aa743bcd620a7890bf20, type: 3}
-    PostText: Look!!! Our school is on fire! its legit
-    LikesPerSecond: 0
-    CommentsPerSecond: 0
-    SharesPerSecond: 0
-    CorrectTrueOrFalse: 0
-    OnTrueSelectedEvent: 
-    OnFalseSelectedEvent: 
-  - IsRetriggerable: 1
+  - IsRetriggerable: 0
     Conditions: []
-    PostTitle: Pani Jadzia sie wywalila przy lazience
-    PostPhoto: {fileID: -531794413326166883, guid: 2577470340c6b324aa4c36ffa5720876, type: 3}
-    PostText: crazy
+    PostTitle: "Geniusze pij\u0105 zielon\u0105 herbat\u0119! Badania udowodni\u0142y
+      \u017Ce\u2026"
+    PostPhoto: {fileID: -1145127734583028678, guid: bc9b5832bcf29ac4583d578b4115dc7a, type: 3}
+    PostText: "Naukowcy wykazali zwi\u0105zek mi\u0119dzy dobrymi wynikami w nauce,
+      a piciem zielonej herbaty. Prawie 90% wybitnych uczni\xF3w deklaruje, \u017Ce
+      dziennie spo\u017Cywa minimum fili\u017Cank\u0119"
     LikesPerSecond: 0
     CommentsPerSecond: 0
     SharesPerSecond: 0
-    CorrectTrueOrFalse: 0
-    OnTrueSelectedEvent: pani jadzia sie wywalila
-    OnFalseSelectedEvent: 
+    CorrectTrueOrFalse: 1
+    OnTrueSelectedEvent:
+      EventToAdd: 
+      Consequences: []
+    OnFalseSelectedEvent:
+      EventToAdd: 
+      Consequences: []

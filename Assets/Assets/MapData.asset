@@ -12,16 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 10a2f8a09fa3c9b42bfb12ef9bced8b5, type: 3}
   m_Name: MapData
   m_EditorClassIdentifier: Assembly-CSharp::MapInfo
-  Data:
-  - ConditionalData:
-    - Image: {fileID: -1524982443289975990, guid: 107f77c221d08e5438183e3da4eed727, type: 3}
-      Conditions:
-      - pani jadzia sie wywalila
-    DefaultSprite: {fileID: -3038132221143812087, guid: 57ec251b4e58d3a4cbe53a1cda80fa84, type: 3}
-  - ConditionalData:
-    - Image: {fileID: -1524982443289975990, guid: 107f77c221d08e5438183e3da4eed727, type: 3}
-      Conditions:
-      - pani jadzia sie wywalila
-    DefaultSprite: {fileID: 1453230010641969251, guid: 1c4928c4f60ca074cae1fe5b1ac51d14, type: 3}
-  - ConditionalData: []
-    DefaultSprite: {fileID: -7070431899882351391, guid: ad34047a1177e2b4a93320a2f3d2651a, type: 3}
+  Data: []

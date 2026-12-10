@@ -141,8 +141,11 @@ public class GameManager : ASingleton<GameManager>
             }
         }
         int PostIndex = UnityEngine.Random.Range(0, ValidPosts.Count);
-        return ValidPosts[PostIndex];
-
+        if (PostIndex >= 0 && PostIndex < ValidPosts.Count)
+        {
+            return ValidPosts[PostIndex];
+        }
+        return new PostInfo();
     }
 
     public void OnPostJudged(TrueOrFalseValue TrueOrFalse, Transform NewsFeedParent, PostInfo CurrentPost)
@@ -151,11 +154,19 @@ public class GameManager : ASingleton<GameManager>
         {
             case TrueOrFalseValue.True:
                 AddEvent(CurrentPost.OnTrueSelectedEvent.EventToAdd);
+                foreach (NotificationConsequence Notification in CurrentPost.OnTrueSelectedEvent.Consequences)
+                {
+                    NotificationQueue.Add(Notification);
+                }
 
                 break;
 
             case TrueOrFalseValue.False:
                 AddEvent(CurrentPost.OnFalseSelectedEvent.EventToAdd);
+                foreach (NotificationConsequence Notification in CurrentPost.OnFalseSelectedEvent.Consequences)
+                {
+                    NotificationQueue.Add(Notification);
+                }
 
                 break;
         }
@@ -281,6 +292,14 @@ public class GameManager : ASingleton<GameManager>
     void AddNotification(NotificationConsequence Notification)
     {
         OnNewNotificationRequested.Invoke(Notification);
+    }
+
+    void EndDialogue(CharacterInfo Character)
+    {
+        foreach (string Event in Character.OnEndDialogueEvents)
+        {
+            AddEvent(Event);
+        }
     }
 
 }
