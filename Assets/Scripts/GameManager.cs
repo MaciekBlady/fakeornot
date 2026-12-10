@@ -52,6 +52,9 @@ public class GameManager : ASingleton<GameManager>
 
     private float EvaluationMeter = 0.0f;
 
+    public int FalseCount = 0;
+    public int TrueCount = 0;
+
 
     InputSystem_Actions m_InputActions = null;
 
@@ -133,7 +136,8 @@ public class GameManager : ASingleton<GameManager>
             if(timeTillDayEnd<0)
             {
                 Debug.Log("KONIEC CZASU"); 
-                Instantiate(endScreen, new Vector3(0,0,0), Quaternion.identity);               
+                EndScreen endScreenInstance = Instantiate(endScreen, new Vector3(0,0,0), Quaternion.identity).GetComponent<EndScreen>();
+                endScreenInstance.SetParameters(TrueCount, FalseCount, true);
             }
         }
     }
@@ -215,11 +219,13 @@ public class GameManager : ASingleton<GameManager>
 
         if (TrueOrFalse == CurrentPost.CorrectTrueOrFalse)
         {
-            UpdateMeter(m_EvaluationMeterFailurePenalty);
+            UpdateMeter(m_EvaluationMeterSuccessBonus);
+            TrueCount++;
         }
         else
         {
-            UpdateMeter(m_EvaluationMeterSuccessBonus);
+            UpdateMeter(m_EvaluationMeterFailurePenalty);
+            FalseCount++;
         }
 
 
@@ -248,6 +254,8 @@ public class GameManager : ASingleton<GameManager>
         if (EvaluationMeter >= m_EvaluationMeterLimit)
         {
             Debug.LogError("GAME OVER!!!!!");
+            EndScreen endScreenInstance = Instantiate(endScreen, new Vector3(0, 0, 0), Quaternion.identity).GetComponent<EndScreen>();
+            endScreenInstance.SetParameters(TrueCount, FalseCount, false);
         }
     }
 
