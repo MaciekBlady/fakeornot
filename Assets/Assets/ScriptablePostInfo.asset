@@ -88,7 +88,7 @@ MonoBehaviour:
   - IsRetriggerable: 0
     Conditions: []
     PostTitle: "Nasza szko\u0142a zmienia patrona! Zostanie nim streamer Kliku\u015BBambiku\u015B!"
-    PostPhoto: {fileID: -5942258314830979927, guid: 4df2273f283050f4192fcee7541a8471, type: 3}
+    PostPhoto: {fileID: -8793307070865682388, guid: 297cafe285bfe34459b0ac546e7b7d3a, type: 3}
     PostText: 
     LikesPerSecond: 1
     CommentsPerSecond: 0

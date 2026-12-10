@@ -14,57 +14,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CharacterData
   Data:
   - VisitorID: 0
-    IsRetriggerable: 0
-    Conditions:
-    - GeniuszePijaZielonaHerbate
-    CharacterName: Pani Janina
+    IsRetriggerable: 1
+    Conditions: []
+    CharacterName: Pani Jadzia
     CharacterSprite: {fileID: 1181441795452801254, guid: f24f6543f0c06ae4f909dca0d98932ab, type: 3}
     Dialogue:
-    - "Zrobi\u0142am zapasy herbaty, teraz wszyscy j\u0105 kupuj\u0105!"
-    - "Dyrektorka postanowi\u0142a, \u017Ce od jutra b\u0119dziemy j\u0105 serwowa\u0107
-      na sto\u0142\xF3wce"
+    - "Z\u0142ociutki? "
+    - "Pomy\u015Bla\u0142am -przynios\u0119 Ci troch\u0119 herbatki.  "
+    - "Tak ci\u0119\u017Cko pracujesz! "
+    - "Patrzy\u0142am dzisiaj na gwiazdy - "
+    - "maj\u0105 pechow\u0105 konstelacj\u0119!  "
+    - "Zmieni\u0142e\u015B firanki w oknach? "
+    - 'Nie?  '
+    - 'Och, niedobrze! '
+    - "Ju\u017C wiem czemu masz z\u0142\u0105 aur\u0119 "
     OnCharacterIgnoredTexts:
-    - Ekhem...
-    - Przepraszam bardzo!
-    OnEndDialogueEvents: []
-  - VisitorID: 0
-    IsRetriggerable: 0
-    Conditions:
-    - GeniuszePijaZielonaHerbate
-    CharacterName: Pani Janina
-    CharacterSprite: {fileID: 1181441795452801254, guid: f24f6543f0c06ae4f909dca0d98932ab, type: 3}
-    Dialogue:
-    - "Hej z\u0142ociutka/z\u0142ociutki"
-    - "pomy\u015Bla\u0142am, \u017Ce przynios\u0119 Ci troch\u0119 herbatki - tak
-      ci\u0119\u017Cko pracujesz!"
-    - "Patrzy\u0142am dzisiaj na gwiazdy - maj\u0105 ewidentnie pechow\u0105 konstelacj\u0119!"
-    - "Pami\u0119ta\u0142e\u015B o zmianie firanek w oknach? "
-    - "Nie? Och, niedobrze - b\u0119dziesz mia\u0142 z\u0142\u0105 aur\u0119.  "
-    - "Teraz czuj\u0119 to wyra\u017Anie - tak naprawd\u0119 nie chcesz ze mn\u0105
-      rozmawia\u0107!"
-    OnCharacterIgnoredTexts:
-    - "Hej? M\xF3wi\u0119 do ciebie!"
+    - 'Hej?  '
+    - "M\xF3wi\u0119 do ciebie! "
     - "Gardzisz moj\u0105 herbat\u0105?! "
-    OnEndDialogueEvents: []
-  - VisitorID: 0
-    IsRetriggerable: 0
-    Conditions:
-    - GeniuszePijaZielonaHerbate
-    CharacterName: Pani Janina
-    CharacterSprite: {fileID: 1181441795452801254, guid: f24f6543f0c06ae4f909dca0d98932ab, type: 3}
-    Dialogue:
-    - "Przepraszam\u2026 nie wiem jak to wyt\u0142umaczy\u0107\u2026"
-    - "Moi koledzy robi\u0105 wojn\u0119 na pomidorki koktajlowe"
-    - "Patrzy\u0142am dzisiaj na gwiazdy - maj\u0105 ewidentnie pechow\u0105 konstelacj\u0119!"
-    - "Pami\u0119ta\u0142e\u015B o zmianie firanek w oknach? "
-    - "Nie? Och, niedobrze - b\u0119dziesz mia\u0142 z\u0142\u0105 aur\u0119.  "
-    - "Teraz czuj\u0119 to wyra\u017Anie - tak naprawd\u0119 nie chcesz ze mn\u0105
-      rozmawia\u0107!"
-    - "Wiem, \u017Ce powinienem jako\u015B zareagowa\u0107. To serio s\u0142aby pomys\u0142,
-      ale, nie mam odwagi. "
-    - "Chocia\u017C\u2026 mog\u0119 za\u0142atwi\u0107 to sam! Nie musz\u0119 prosi\u0107
-      o pomoc doros\u0142ych - dam sobie rad\u0119! "
-    OnCharacterIgnoredTexts:
-    - 'Przepraszam? '
-    - 'Halo? '
     OnEndDialogueEvents: []

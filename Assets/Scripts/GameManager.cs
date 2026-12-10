@@ -78,7 +78,7 @@ public class GameManager : ASingleton<GameManager>
     private HashSet<PostInfo> AlreadyShownPosts = new HashSet<PostInfo>();
 
 
-    public float timeTillDayEnd = 100;
+    public float timeTillDayEnd;
      
 
 
@@ -322,6 +322,8 @@ public class GameManager : ASingleton<GameManager>
         {
             StartVisitorTimer();
         }
+
+        IsCharacterWalkOut = true;
     }
 
     void TogglePhoneShown(InputAction.CallbackContext context)

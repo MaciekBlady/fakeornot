@@ -18,4 +18,5 @@ public struct CharacterInfo
     public string[] Dialogue;
     public string[] OnCharacterIgnoredTexts;
     public string[] OnEndDialogueEvents;
+    public CharacterTemplate VoiceTemplate;
 }

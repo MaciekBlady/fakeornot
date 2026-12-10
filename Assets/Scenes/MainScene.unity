@@ -819,7 +819,7 @@ PrefabInstance:
       objectReference: {fileID: 7983593121075297283, guid: b150afe1722e3fc46b241b88fbf19298, type: 3}
     - target: {fileID: 5177601246256672631, guid: 6cbce9e7575a70d439728cc0885a9402, type: 3}
       propertyPath: timeTillDayEnd
-      value: 3
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 5177601246256672631, guid: 6cbce9e7575a70d439728cc0885a9402, type: 3}
       propertyPath: m_EvaluationMeterTickValue
