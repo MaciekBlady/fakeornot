@@ -68,8 +68,8 @@ public class GameManager : ASingleton<GameManager>
     private float SecondsToWait;
     private List<int> AlreadyVisitedIDs = new List<int>();
     private int CurrentMap = 0;
+    private Character CurrentlyVisitingCharacter;
 
-    private float NotificationTimer;
     private List<PendingNotification> NotificationQueue = new List <PendingNotification>();
 
     private HashSet<PostInfo> AlreadyShownPosts = new HashSet<PostInfo>();
@@ -86,7 +86,7 @@ public class GameManager : ASingleton<GameManager>
 
         }
 
-
+        StartVisitorTimer();
 
     }
 
@@ -260,7 +260,7 @@ public class GameManager : ASingleton<GameManager>
 
     void StartVisitorTimer()
     {
-        SecondsToWait = UnityEngine.Random.Range(30, 80);
+        SecondsToWait = UnityEngine.Random.Range(1, 10);
         IsVisitorTimerActive = true;
     }
 
@@ -288,7 +288,21 @@ public class GameManager : ASingleton<GameManager>
 
     void NewVisitor(CharacterInfo Visitor)
     {
+        GameObject CharacterObject = Instantiate(CharacterRig, new Vector3(0, 0, 0), Quaternion.identity);
+        Character CharComp = CharacterObject.GetComponent<Character>();
+        if (CharComp != null)
+        {
+            CharComp.ApplyCharacterData(Visitor);
+            CharComp.OnCharacterFinishedTalking += OnCharacterFinishedTalking;
+        }
+    }
 
+    void OnCharacterFinishedTalking(bool Finished)
+    {
+        if (Finished)
+        {
+            StartVisitorTimer();
+        }
     }
 
     void TogglePhoneShown(InputAction.CallbackContext context)

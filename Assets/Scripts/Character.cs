@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System;
 
 public class Character : MonoBehaviour
 {
@@ -13,6 +14,8 @@ public class Character : MonoBehaviour
     private int CurrentIrritatedOneLinerIndex = 0;
     private int CurrentStoryLineIndex = 0;
 
+    public Action<bool> OnCharacterFinishedTalking;
+
     public CharacterInfo CharacterData;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -24,7 +27,7 @@ public class Character : MonoBehaviour
     public void ApplyCharacterData(CharacterInfo Data)
     {
         CharacterData = Data;
-        
+        SpriteObject.GetComponent<SpriteRenderer>().sprite = CharacterData.CharacterSprite;
     }
     
     // Update is called once per frame
@@ -39,13 +42,13 @@ public class Character : MonoBehaviour
             if (GameManager.Instance.IsCharacterIrritated)
             {
                 // sanitise line index
-                CurrentIrritatedOneLinerIndex = CurrentIrritatedOneLinerIndex % IrritatedOneLiners.Count;
+                CurrentIrritatedOneLinerIndex = CurrentIrritatedOneLinerIndex % CharacterData.OnCharacterIgnoredTexts.Length;
 
                 // say line
-                Say(IrritatedOneLiners[CurrentIrritatedOneLinerIndex]);
+                Say(CharacterData.OnCharacterIgnoredTexts[CurrentIrritatedOneLinerIndex]);
 
                 // increment line index
-                CurrentIrritatedOneLinerIndex = (CurrentIrritatedOneLinerIndex + 1) % IrritatedOneLiners.Count;
+                CurrentIrritatedOneLinerIndex = (CurrentIrritatedOneLinerIndex + 1) % CharacterData.OnCharacterIgnoredTexts.Length;
             }
             else if (CurrentStoryLineIndex < CharacterData.Dialogue.Length)
             {
@@ -54,6 +57,11 @@ public class Character : MonoBehaviour
 
                 // increment line index
                 CurrentStoryLineIndex++;
+            }
+            else if (CurrentStoryLineIndex >= CharacterData.Dialogue.Length)
+            {
+                OnCharacterFinishedTalking.Invoke(true);
+                Destroy(gameObject);
             }
         }
         
