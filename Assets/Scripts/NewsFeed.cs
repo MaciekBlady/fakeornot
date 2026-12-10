@@ -20,6 +20,9 @@ public class NewsFeed : MonoBehaviour
     [SerializeField] TextMeshProUGUI PostText;
 
     [SerializeField] Image PostImage;
+    [SerializeField] AudioClip WhooshFake;
+    [SerializeField] AudioClip WhooshReal;
+    private AudioSource AudioPlayer;
 
     public int LikesPerSecond = 15;
     public int CommentsPerSecond = 5;
@@ -65,6 +68,8 @@ public class NewsFeed : MonoBehaviour
 
         ButtonFake.onClick.AddListener(OnFake);
         ButtonReal.onClick.AddListener(OnReal);
+
+        AudioPlayer = gameObject.GetComponent<AudioSource>();
     }
 
 
@@ -167,6 +172,11 @@ public class NewsFeed : MonoBehaviour
         ExitTimer = ExitAnimationTime;
         ExitDirection = -1.0f;
         DestinedForFake = true;
+        if (AudioPlayer != null)
+        {
+            AudioPlayer.pitch = UnityEngine.Random.Range(0.9f, 1.1f);
+            AudioPlayer.PlayOneShot(WhooshFake);
+        }
     }
 
     void OnReal()
@@ -175,5 +185,10 @@ public class NewsFeed : MonoBehaviour
         ExitTimer = ExitAnimationTime;
         ExitDirection = 1.0f;
         DestinedForReal = true;
+        if (AudioPlayer != null)
+        {
+            AudioPlayer.pitch = UnityEngine.Random.Range(0.9f, 1.1f);
+            AudioPlayer.PlayOneShot(WhooshReal);
+        }
     }
 }
