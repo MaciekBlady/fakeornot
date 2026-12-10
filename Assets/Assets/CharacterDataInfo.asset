@@ -18,9 +18,23 @@ MonoBehaviour:
     Conditions:
     - GeniuszePijaZielonaHerbate
     CharacterName: Pani Janina
-    CharacterSprite: {fileID: 0}
+    CharacterSprite: {fileID: 1181441795452801254, guid: f24f6543f0c06ae4f909dca0d98932ab, type: 3}
     Dialogue:
     - "Zrobi\u0142am zapasy herbaty, teraz wszyscy j\u0105 kupuj\u0105!"
     - "Dyrektorka postanowi\u0142a, \u017Ce od jutra b\u0119dziemy j\u0105 serwowa\u0107
       na sto\u0142\xF3wce"
+    OnCharacterIgnoredTexts: []
+    OnEndDialogueEvents: []
+  - VisitorID: 0
+    IsRetriggerable: 0
+    Conditions: []
+    CharacterName: Pani Janina
+    CharacterSprite: {fileID: 1181441795452801254, guid: f24f6543f0c06ae4f909dca0d98932ab, type: 3}
+    Dialogue:
+    - "Zrobi\u0142am zapasy herbaty, teraz wszyscy j\u0105 kupuj\u0105!"
+    - "Dyrektorka postanowi\u0142a, \u017Ce od jutra b\u0119dziemy j\u0105 serwowa\u0107
+      na sto\u0142\xF3wce"
+    OnCharacterIgnoredTexts:
+    - Hej!!!
+    - Ja tu gadam!
     OnEndDialogueEvents: []

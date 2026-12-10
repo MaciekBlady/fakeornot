@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System;
 
 public class Character : MonoBehaviour
 {
@@ -12,6 +13,8 @@ public class Character : MonoBehaviour
     private float SayCooldown = 0.0f;
     private int CurrentIrritatedOneLinerIndex = 0;
     private int CurrentStoryLineIndex = 0;
+
+    public Action<bool> OnCharacterFinishedTalking;
 
     public CharacterInfo CharacterData;
     public CharacterTemplate Template;
@@ -28,6 +31,7 @@ public class Character : MonoBehaviour
     public void ApplyCharacterData(CharacterInfo Data)
     {
         CharacterData = Data;
+        SpriteObject.GetComponent<SpriteRenderer>().sprite = CharacterData.CharacterSprite;
     }
     
     // Update is called once per frame
@@ -42,13 +46,13 @@ public class Character : MonoBehaviour
             if (GameManager.Instance.IsCharacterIrritated)
             {
                 // sanitise line index
-                CurrentIrritatedOneLinerIndex = CurrentIrritatedOneLinerIndex % IrritatedOneLiners.Count;
+                CurrentIrritatedOneLinerIndex = CurrentIrritatedOneLinerIndex % CharacterData.OnCharacterIgnoredTexts.Length;
 
                 // say line
-                Say(IrritatedOneLiners[CurrentIrritatedOneLinerIndex], true);
+                Say(CharacterData.OnCharacterIgnoredTexts[CurrentIrritatedOneLinerIndex], true);
 
                 // increment line index
-                CurrentIrritatedOneLinerIndex = (CurrentIrritatedOneLinerIndex + 1) % IrritatedOneLiners.Count;
+                CurrentIrritatedOneLinerIndex = (CurrentIrritatedOneLinerIndex + 1) % CharacterData.OnCharacterIgnoredTexts.Length;
             }
             else if (CurrentStoryLineIndex < CharacterData.Dialogue.Length)
             {
@@ -57,6 +61,11 @@ public class Character : MonoBehaviour
 
                 // increment line index
                 CurrentStoryLineIndex++;
+            }
+            else if (CurrentStoryLineIndex >= CharacterData.Dialogue.Length)
+            {
+                OnCharacterFinishedTalking.Invoke(true);
+                Destroy(gameObject);
             }
         }
         
@@ -76,11 +85,11 @@ public class Character : MonoBehaviour
 
             if (isIrritated && Template.Yells.Count > 0)
             {
-                m_AudioSource.PlayOneShot(Template.Yells[Random.Range(0, Template.Yells.Count)]);
+                m_AudioSource.PlayOneShot(Template.Yells[UnityEngine.Random.Range(0, Template.Yells.Count)]);
             }
             else if (!isIrritated && Template.Gibberish.Count > 0)
             {
-                m_AudioSource.PlayOneShot(Template.Gibberish[Random.Range(0, Template.Gibberish.Count)]);
+                m_AudioSource.PlayOneShot(Template.Gibberish[UnityEngine.Random.Range(0, Template.Gibberish.Count)]);
             }
         }
     }

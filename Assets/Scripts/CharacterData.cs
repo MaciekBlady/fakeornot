@@ -16,5 +16,6 @@ public struct CharacterInfo
     public string CharacterName;
     public Sprite CharacterSprite;
     public string[] Dialogue;
+    public string[] OnCharacterIgnoredTexts;
     public string[] OnEndDialogueEvents;
 }
