@@ -41,6 +41,13 @@ public class Character : MonoBehaviour
         {
             if (GameManager.Instance.IsCharacterIrritated)
             {
+                if (CurrentIrritatedOneLinerIndex >= CharacterData.OnCharacterIgnoredTexts.Length)
+                {
+                    OnCharacterFinishedTalking.Invoke(true);
+                    Destroy(gameObject);
+                    return;
+                }
+
                 // sanitise line index
                 CurrentIrritatedOneLinerIndex = CurrentIrritatedOneLinerIndex % CharacterData.OnCharacterIgnoredTexts.Length;
 
@@ -48,7 +55,8 @@ public class Character : MonoBehaviour
                 Say(CharacterData.OnCharacterIgnoredTexts[CurrentIrritatedOneLinerIndex]);
 
                 // increment line index
-                CurrentIrritatedOneLinerIndex = (CurrentIrritatedOneLinerIndex + 1) % CharacterData.OnCharacterIgnoredTexts.Length;
+                CurrentIrritatedOneLinerIndex++;
+                
             }
             else if (CurrentStoryLineIndex < CharacterData.Dialogue.Length)
             {
