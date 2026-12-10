@@ -316,14 +316,20 @@ public class GameManager : ASingleton<GameManager>
         }
     }
 
-    void OnCharacterFinishedTalking(bool Finished)
+    void OnCharacterFinishedTalking(CharacterInfo Char, bool WasIgnored)
     {
-        if (Finished)
+        StartVisitorTimer();
+        IsCharacterWalkOut = true;
+
+        foreach (NotificationConsequence Notification in Char.OnCharacterIgnoredConsequences)
         {
-            StartVisitorTimer();
+            EnqueueNotification(Notification);
         }
 
-        IsCharacterWalkOut = true;
+        foreach (string Event in Char.OnEndDialogueEvents)
+        {
+            AddEvent(Event);
+        }
     }
 
     void TogglePhoneShown(InputAction.CallbackContext context)

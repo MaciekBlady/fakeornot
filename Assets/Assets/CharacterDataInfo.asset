@@ -32,4 +32,97 @@ MonoBehaviour:
     - 'Hej?  '
     - "M\xF3wi\u0119 do ciebie! "
     - "Gardzisz moj\u0105 herbat\u0105?! "
+    OnCharacterIgnoredConsequences: []
     OnEndDialogueEvents: []
+    VoiceTemplate: {fileID: 11400000, guid: 717a75fc959187846afb476fb729aeb3, type: 2}
+  - VisitorID: 1
+    IsRetriggerable: 0
+    Conditions: []
+    CharacterName: Dzieciok 1
+    CharacterSprite: {fileID: -4418186837284932956, guid: 84d42dd91c585314db6c3086bcdd20ce, type: 3}
+    Dialogue:
+    - "Przepraszam\u2026  "
+    - "nie wiem jak to wyt\u0142umaczy\u0107. "
+    - "Moi koledzy\u2026 "
+    - " robi\u0105 wojn\u0119 na pomidorki koktajlowe "
+    - "Masz racj\u0119!  "
+    - "Mog\u0119 to za\u0142atwi\u0107 sam!  "
+    OnCharacterIgnoredTexts:
+    - ...
+    - 'Przepraszam? '
+    - 'Halo? '
+    - "Id\u0119 po Pani\u0105 wo\u017An\u0105 "
+    OnCharacterIgnoredConsequences:
+    - CharacterName: "Pani Wo\u017Ana"
+      NotificationText: "Ja ci dam brak reakcji! Ca\u0142a sala w pomidorach i kto
+        b\u0119dzie sprz\u0105ta\u0142? No ja! "
+      SecondsToWait: 5
+      CurrentTime: 0
+    OnEndDialogueEvents: []
+    VoiceTemplate: {fileID: 11400000, guid: 8966270d449580144812ff62db8a3a38, type: 2}
+  - VisitorID: 2
+    IsRetriggerable: 0
+    Conditions: []
+    CharacterName: Dzieciok 2
+    CharacterSprite: {fileID: 2548502008825176217, guid: 1aa654926ee37f845ac49ddfabc19386, type: 3}
+    Dialogue:
+    - 'Hej?  '
+    - "Masz ochot\u0119 na korniszona? "
+    - "I jak, dobry by\u0142? Tak? \u015Awietnie! "
+    - "Mia\u0142am dylemat: "
+    - "czy jak go zjem to si\u0119 pochoruj\u0119 czy nie.  "
+    - "Teraz ju\u017C wiem.  "
+    - "Dzi\u0119ki! "
+    OnCharacterIgnoredTexts:
+    - ...
+    - 'No dobra- '
+    - 'to zjem sama '
+    OnCharacterIgnoredConsequences:
+    - CharacterName: breaking news
+      NotificationText: "przypadki ci\u0119\u017Ckiego zatrucia pokarmowego w\u015Br\xF3d
+        uczni\xF3w szko\u0142y nr3"
+      SecondsToWait: 5
+      CurrentTime: 0
+    OnEndDialogueEvents: []
+    VoiceTemplate: {fileID: 11400000, guid: 717a75fc959187846afb476fb729aeb3, type: 2}
+  - VisitorID: 3
+    IsRetriggerable: 1
+    Conditions: []
+    CharacterName: Dzieciok 3
+    CharacterSprite: {fileID: -1519271052271451764, guid: ccb2bdd27af54c4409abfd6bd530888b, type: 3}
+    Dialogue:
+    - "Psze Pana\u2026"
+    - "odrobi Pan moj\u0105 prac\u0119 domow\u0105? "
+    - 'Super!   '
+    - "Wiedzia\u0142em, \u017Ce Pan si\u0119 zgodzi "
+    - "Przyjd\u0119 po ksi\u0105\u017Cki jutro.  "
+    - "Dzi\u0119kuj\u0119!  "
+    OnCharacterIgnoredTexts:
+    - ...
+    OnCharacterIgnoredConsequences: []
+    OnEndDialogueEvents: []
+    VoiceTemplate: {fileID: 11400000, guid: 8966270d449580144812ff62db8a3a38, type: 2}
+  - VisitorID: 3
+    IsRetriggerable: 1
+    Conditions: []
+    CharacterName: Dzieciok 3
+    CharacterSprite: {fileID: -1519271052271451764, guid: ccb2bdd27af54c4409abfd6bd530888b, type: 3}
+    Dialogue:
+    - "Potrzebuj\u0119 porady "
+    - "- dosta\u0142em jedynk\u0119! "
+    - 'Wiem, wiem, '
+    - "zaraz mi Pan powie, \u017Ce trzeba si\u0119 by\u0142o uczy\u0107. "
+    - "Tyle, \u017Ce nie w tym tkwi problem. "
+    - "M\xF3j pies\u2026 zjad\u0142 prac\u0119 domow\u0105.  "
+    - "Naprawd\u0119. "
+    - "Mam zrobi\u0107 now\u0105 prac\u0119?  "
+    - "Pan chyba \u017Cartuje!?  "
+    - "Tyle si\u0119 napracowa\u0142em nad tamt\u0105! "
+    OnCharacterIgnoredTexts:
+    - 'Halo?  '
+    - "Czy Pan mnie s\u0142ucha\u0142? "
+    - "Czuj\u0119 si\u0119 jak w tym memie - "
+    - "Nikt mi nie wierzy\u2026 "
+    OnCharacterIgnoredConsequences: []
+    OnEndDialogueEvents: []
+    VoiceTemplate: {fileID: 11400000, guid: 8966270d449580144812ff62db8a3a38, type: 2}
