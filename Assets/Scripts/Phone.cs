@@ -38,18 +38,20 @@ public class Phone : MonoBehaviour
             StartCoroutine(AnimatePosition(
                 m_ShownPositionAnchor, 
                 m_ShownUniformScale,
-                m_AnimateDuration));
+                m_AnimateDuration,
+                show));
         }
         else
         {
             StartCoroutine(AnimatePosition(
                 m_HiddenPositionAnchor,
                 m_HiddenUniformScale,
-                m_AnimateDuration));
+                m_AnimateDuration,
+                show));
         }
     }
 
-    IEnumerator AnimatePosition(Transform targetTransfrorm, float targetScale, float duration)
+    IEnumerator AnimatePosition(Transform targetTransfrorm, float targetScale, float duration, bool shown)
     {
         Vector3 currentScale = transform.localScale;
         Vector3 currentPosition = transform.position;
@@ -63,6 +65,8 @@ public class Phone : MonoBehaviour
 
             yield return new WaitForFixedUpdate();
         }
+
+        GameManager.Instance.IsCharacterIrritated = shown;
     }
 
     private void OnDestroy()
