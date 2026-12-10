@@ -14,17 +14,20 @@ public class Character : MonoBehaviour
     private int CurrentStoryLineIndex = 0;
 
     public CharacterInfo CharacterData;
+    public CharacterTemplate Template;
+
+    private AudioSource m_AudioSource;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         m_Animator = gameObject.GetComponent<Animator>();
+        m_AudioSource = gameObject.GetComponent<AudioSource>();
     }
 
     public void ApplyCharacterData(CharacterInfo Data)
     {
         CharacterData = Data;
-        
     }
     
     // Update is called once per frame
@@ -42,7 +45,7 @@ public class Character : MonoBehaviour
                 CurrentIrritatedOneLinerIndex = CurrentIrritatedOneLinerIndex % IrritatedOneLiners.Count;
 
                 // say line
-                Say(IrritatedOneLiners[CurrentIrritatedOneLinerIndex]);
+                Say(IrritatedOneLiners[CurrentIrritatedOneLinerIndex], true);
 
                 // increment line index
                 CurrentIrritatedOneLinerIndex = (CurrentIrritatedOneLinerIndex + 1) % IrritatedOneLiners.Count;
@@ -50,7 +53,7 @@ public class Character : MonoBehaviour
             else if (CurrentStoryLineIndex < CharacterData.Dialogue.Length)
             {
                 // say line
-                Say(CharacterData.Dialogue[CurrentStoryLineIndex]);
+                Say(CharacterData.Dialogue[CurrentStoryLineIndex], false);
 
                 // increment line index
                 CurrentStoryLineIndex++;
@@ -63,13 +66,22 @@ public class Character : MonoBehaviour
         }
     }
 
-    void Say(string text)
+    void Say(string text, bool isIrritated)
     {
         if (DialogueBoxPrefab != null)
         {
             GameObject DialogueBox = Instantiate(DialogueBoxPrefab, DialogueSpawner.transform.position, Quaternion.identity);
             DialogueBox.GetComponentInChildren<DialogueBox>()?.SetText(text);
             SayCooldown = 3.0f;
+
+            if (isIrritated && Template.Yells.Count > 0)
+            {
+                m_AudioSource.PlayOneShot(Template.Yells[Random.Range(0, Template.Yells.Count)]);
+            }
+            else if (!isIrritated && Template.Gibberish.Count > 0)
+            {
+                m_AudioSource.PlayOneShot(Template.Gibberish[Random.Range(0, Template.Gibberish.Count)]);
+            }
         }
     }
 }
