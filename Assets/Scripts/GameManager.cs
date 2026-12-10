@@ -48,6 +48,12 @@ public class GameManager : ASingleton<GameManager>
     public Action<float, float> OnMeterUpdated;
     public Action<NotificationConsequence> OnNewNotificationRequested;
 
+    public bool IsCharacterIrritated = false;
+    public bool IsCharacterTalking = false;
+    public bool IsCharacterWalkOut = false;
+
+    private PostInfo CurrentPost;
+
     private float VisitorTimer = 0;
     private float SecondsToWait;
     private List<int> AlreadyVisitedIDs = new List<int>();
