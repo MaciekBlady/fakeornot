@@ -66,15 +66,15 @@ MonoBehaviour:
       Consequences:
       - CharacterName: Rodzice Kasi
         NotificationText: "Nieodebrane po\u0142\u0105czenie"
-        SecondsToWait: 25
+        SecondsToWait: 5
         CurrentTime: 0
       - CharacterName: Rodzice Kasi
         NotificationText: "Nieodebrane po\u0142\u0105czenie"
-        SecondsToWait: 30
+        SecondsToWait: 10
         CurrentTime: 0
       - CharacterName: Rodzice Kasi
         NotificationText: "Nieodebrane po\u0142\u0105czenie"
-        SecondsToWait: 35
+        SecondsToWait: 15
         CurrentTime: 0
     OnFalseSelectedEvent:
       EventToAdd: 
@@ -87,13 +87,12 @@ MonoBehaviour:
     OnPostAppearedEvents: []
   - IsRetriggerable: 0
     Conditions: []
-    PostTitle: "Ofiar\u0105 pom\xF3wie\u0144 nauczycieli pad\u0142a Kasia!"
+    PostTitle: "Nasza szko\u0142a zmienia patrona! Zostanie nim streamer Kliku\u015BBambiku\u015B!"
     PostPhoto: {fileID: 0}
-    PostText: "Wyciek\u0142o nagranie z tajnych obrad nauczycieli - wiemy, \u017Ce
-      omawiali sprawy uczni\xF3w!"
-    LikesPerSecond: 0
+    PostText: 
+    LikesPerSecond: 1
     CommentsPerSecond: 0
-    SharesPerSecond: 0
+    SharesPerSecond: 1
     CorrectTrueOrFalse: 1
     OnTrueSelectedEvent:
       EventToAdd: 
@@ -101,7 +100,7 @@ MonoBehaviour:
       - CharacterName: Pani Dyrektor
         NotificationText: "Hm\u2026 skoro zmieniamy patrona, zmie\u0144my te\u017C
           logo"
-        SecondsToWait: 20
+        SecondsToWait: 1
         CurrentTime: 0
     OnFalseSelectedEvent:
       EventToAdd: 
@@ -138,3 +137,70 @@ MonoBehaviour:
         CurrentTime: 0
     OnPostAppearedEvents:
     - KlikusBambikusArrives
+  - IsRetriggerable: 0
+    Conditions: []
+    PostTitle: "Awaria wodoci\u0105g\xF3w -szko\u0142a zamkni\u0119ta!"
+    PostPhoto: {fileID: 0}
+    PostText: "Szambo wybi\u0142o, szko\u0142\u0119 zalewa, a dyrekcja prosi o sprawn\u0105
+      ewakuacj\u0119. Budynek pozostanie zamkni\u0119ty przez najbli\u017Cszy tydzie\u0144."
+    LikesPerSecond: 0
+    CommentsPerSecond: 0
+    SharesPerSecond: 0
+    CorrectTrueOrFalse: 0
+    OnTrueSelectedEvent:
+      EventToAdd: 
+      Consequences: []
+    OnFalseSelectedEvent:
+      EventToAdd: SzkolaBardziejZalana
+      Consequences:
+      - CharacterName: Pani Dyrektor
+        NotificationText: "Gratulacje! Dobrze, \u017Ce szybko si\u0119 z tym upora\u0142e\u015B."
+        SecondsToWait: 2
+        CurrentTime: 0
+      - CharacterName: "Ucze\u0144"
+        NotificationText: "Co\u015B tu \u015Bmierdzi"
+        SecondsToWait: 7
+        CurrentTime: 0
+      - CharacterName: "Ucze\u0144"
+        NotificationText: "Wlewa si\u0119 do gabinetu!"
+        SecondsToWait: 9
+        CurrentTime: 0
+    OnPostAppearedEvents:
+    - SzamboWybilo
+  - IsRetriggerable: 0
+    Conditions:
+    - SzkolaBardziejZalana
+    PostTitle: "szko\u0142a zalana- czekamy na dalsze informacje!"
+    PostPhoto: {fileID: 0}
+    PostText: "wci\u0105\u017C nie wiemy co wydarzy\u0142o si\u0119 w szkole nr 3,
+      jednak wiadomo\u015Bci od uczni\xF3w s\u0105 alarmuj\u0105ce"
+    LikesPerSecond: 0
+    CommentsPerSecond: 0
+    SharesPerSecond: 0
+    CorrectTrueOrFalse: 0
+    OnTrueSelectedEvent:
+      EventToAdd: 
+      Consequences:
+      - CharacterName: Pani Dyrektor
+        NotificationText: "Jak to m\xF3wi\u0105: lepiej p\xF3\u017Ano ni\u017C wcale"
+        SecondsToWait: 3
+        CurrentTime: 0
+      - CharacterName: Pani Dyrektor
+        NotificationText: "ju\u017C wiem co si\u0119 sta\u0142o - uczniowie uszkodzili
+          infrastruktur\u0119 w sali chemicznej\u2026 gniotkiem"
+        SecondsToWait: 10
+        CurrentTime: 0
+      - CharacterName: "Ucze\u0144"
+        NotificationText: "Pani wo\u017Ana b\u0119dzie niepocieszona - tyle sprz\u0105tania\u2026"
+        SecondsToWait: 20
+        CurrentTime: 0
+    OnFalseSelectedEvent:
+      EventToAdd: 
+      Consequences:
+      - CharacterName: Pani Dyrektor
+        NotificationText: Zerknij do sali chemicznej. Cokolwiek to jest najbardziej
+          realne!
+        SecondsToWait: 4
+        CurrentTime: 0
+    OnPostAppearedEvents:
+    - SzamboWybiloZaznaczoneFake
